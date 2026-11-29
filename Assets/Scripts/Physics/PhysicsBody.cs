@@ -59,5 +59,12 @@ public abstract class PhysicsBody : MonoBehaviour
         
     }
 
-
+    /// <summary>
+    /// Used to reset a body at a world position
+    /// </summary>
+    /// <param name="position">The world position at which to set the body</param>
+    public virtual void HardReset(Vector3 position)
+    {
+        
+    }
 }

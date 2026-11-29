@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd9c1fb155595614c9728d8ca8ca51ce, type: 3}
   m_Name: BallSpeedLevel_003
   m_EditorClassIdentifier: Assembly-CSharp::SO_BallSpeedLevel
-  impactSpeed: 8
-  cruiseSpeed: 3
+  impactSpeed: 20
+  cruiseSpeed: 10
   impactDuration: 1
-  decayDuration: 10
+  decayDuration: 30
   impactDamage: 10
   cruiseDamage: 5

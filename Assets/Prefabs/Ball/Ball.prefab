@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3079237260796820247}
   - component: {fileID: 6078715028036226108}
   - component: {fileID: 7425986862747291648}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7438327206915565272}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Feedbacks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 2834381915148263997}
   - component: {fileID: 1089848898345574550}
   - component: {fileID: 8509717812035876471}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -223,13 +223,16 @@ MonoBehaviour:
   disablePhysics: 0
   collideWithLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 640
   movementDirection: {x: 0, y: 0, z: 0}
   speed: 5
   damage: 0
-  ballPreset: {fileID: 11400000, guid: ac00e38766d320a4aade1fb39f5075d2, type: 2}
+  ballPreset: {fileID: 11400000, guid: 72ee39f148752b343acd9942d1cd5b02, type: 2}
   _skinWidth: 0.01
   OnBodyCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  OnBodyOverlap:
     m_PersistentCalls:
       m_Calls: []
   OnSpeedLevelChanged:
@@ -362,7 +365,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6663345720951514664, guid: 1a6863f5ba647d045bf4e01584bda5d4, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6663345720951514664, guid: 1a6863f5ba647d045bf4e01584bda5d4, type: 3}
       propertyPath: m_SizeDelta.y

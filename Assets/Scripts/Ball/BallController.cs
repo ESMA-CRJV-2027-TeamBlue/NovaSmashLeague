@@ -44,6 +44,8 @@ public class BallController : MonoBehaviour
                 break;
             case BodyType.HitZone:
                 HitBall(ballBody.transform.position - collisionBody.transform.position, 1);
+                // TODO have each body react with their own code
+                collisionBody.GetComponent<HitZone>().Deactivate();
                 break;
         }
     }

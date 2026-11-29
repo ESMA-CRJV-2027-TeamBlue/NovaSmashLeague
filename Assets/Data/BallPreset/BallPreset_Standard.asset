@@ -12,9 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f686e8208493d54089fdf0fb07db2b3, type: 3}
   m_Name: BallPreset_Standard
   m_EditorClassIdentifier: Assembly-CSharp::SO_BallPreset
-  baseSpeed: 10
+  baseSpeed: 1
   baseDamage: 1
   speedLevels:
   - {fileID: 11400000, guid: 22b3ea8bcd40e2249ab9424a9bac258c, type: 2}
   - {fileID: 11400000, guid: 7e79292e9f0cb1e4790e755731b43cc3, type: 2}
   - {fileID: 11400000, guid: b3afe77ec7bdb8f408d2b93d79f23798, type: 2}
+  - {fileID: 11400000, guid: 7143fcba0afc8ef4184d39a0b1451734, type: 2}
+  - {fileID: 11400000, guid: 2b3f8cc788a4fab48b92dd8064217fdf, type: 2}
+  - {fileID: 11400000, guid: 7857ad259d0cf9b4b971ee59f8c822a3, type: 2}
+  - {fileID: 11400000, guid: 02cb7d9318769f44b9a029566e8fc785, type: 2}
+  - {fileID: 11400000, guid: 1a707936996568a4f88156ccf148923f, type: 2}
+  - {fileID: 11400000, guid: 10455ed4a2cfb084593a5308d63ca467, type: 2}
+  - {fileID: 11400000, guid: 4f34241f13144e7428c9018ded2ecda1, type: 2}

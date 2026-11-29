@@ -174,6 +174,19 @@ public class PlayerBody : PhysicsBody
     }
 
     /// <summary>
+    /// Stop the movement of the character and teleports it somewhere
+    /// </summary>
+    /// <param name="position">Where to teleport the player</param>
+    public override void HardReset(Vector3 position)
+    {
+        rigidbody.position = position;
+        _currentFramePosition = position;
+        _currentVerticalSpeed = 0f;
+        _currentGroundVelocity = Vector2.zero;
+        _currentFrameMovementRemaining = Vector3.zero;
+    }
+
+    /// <summary>
     /// NOT WORKING AT THE MOMENT
     /// Should help to prevent penetrating static surfaces (walls, ground, ceiling)
     /// Problem is it makes a big movement that throw the player away instead of just moving outside the mesh bounds

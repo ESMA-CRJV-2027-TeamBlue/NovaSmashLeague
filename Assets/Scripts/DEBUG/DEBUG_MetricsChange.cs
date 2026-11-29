@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class DEBUG_MetricsChange : MonoBehaviour
 {
-    public List<SO_PlayerMovementMetrics> sceneNames;
+    public List<SO_PlayerMovementMetrics> metrics;
     public PlayerBody playerBody;
 
     // Update is called once per frame
@@ -13,23 +13,23 @@ public class DEBUG_MetricsChange : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F3))
         {
-            if (sceneNames.Count > 0)
+            if (metrics.Count > 0)
             {
-                playerBody.movementMetrics = sceneNames[0];
+                playerBody.movementMetrics = metrics[0];
             }
         }
         else if (Input.GetKeyDown(KeyCode.F4))
         {
-            if (sceneNames.Count > 1)
+            if (metrics.Count > 1)
             {
-                playerBody.movementMetrics = sceneNames[1];
+                playerBody.movementMetrics = metrics[1];
             }
         }
         else if (Input.GetKeyDown(KeyCode.F5))
         {
-            if (sceneNames.Count > 2)
+            if (metrics.Count > 2)
             {
-                playerBody.movementMetrics = sceneNames[2];
+                playerBody.movementMetrics = metrics[2];
             }
         }
     }

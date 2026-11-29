@@ -121,6 +121,30 @@ public class BallBody : PhysicsBody
     }
 
     /// <summary>
+    /// Stops the ball completely and teleports it somewhere
+    /// </summary>
+    /// <param name="position">Where to teleport the ball</param>
+    public override void HardReset(Vector3 position)
+    {
+        ChangeSpeedLevel(-99);
+        ChangeDirection(Vector3.zero);
+        rigidbody.position = position;
+        currentFramePosition = position;
+        remainingFrameDistance = 0f;
+        
+        if (_impactCoroutine != null)
+        {
+            StopCoroutine(_impactCoroutine);
+            _impactCoroutine = null;
+        }
+        if (_decayCoroutine != null)
+        {
+            StopCoroutine(_decayCoroutine);
+            _decayCoroutine = null;
+        }
+    }
+
+    /// <summary>
     /// Specifies a body to ignore during the remainder of the frame movement
     /// Useful to ignore players or pass-through objects
     /// </summary>
