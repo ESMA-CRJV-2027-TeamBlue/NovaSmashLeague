@@ -148,11 +148,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabb740192ed5dc4281064c45e0a1054, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DEBUG_SceneChanger
-  firstSceneToLoad: WhiteRoom_001
+  firstSceneToLoad: Whiteroom_001
   sceneNames:
-  - WhiteRoom_001
-  - WhiteRoom_002
-  - TestPhysics
+  - Whiteroom_001
+  - Whiteroom_002
 --- !u!4 &1134084619
 Transform:
   m_ObjectHideFlags: 0
