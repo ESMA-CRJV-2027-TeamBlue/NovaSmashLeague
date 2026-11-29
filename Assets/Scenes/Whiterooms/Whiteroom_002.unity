@@ -388,6 +388,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: DEBUG_FeedbackText
       objectReference: {fileID: 0}
+    - target: {fileID: 686656941207516368, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1063893814686982289, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3281152113550946846, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4562991962548834271, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: bodyType
       value: 1
@@ -395,6 +407,10 @@ PrefabInstance:
     - target: {fileID: 4799078326683361086, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: isGamepad
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5066873967426580644, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5066873967426580644, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: m_IsActive
@@ -451,6 +467,10 @@ PrefabInstance:
     - target: {fileID: 8709290684885010707, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8709290684885010707, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -515,6 +535,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 54d19ae151e92e643ab499f52d7c1ef0, type: 3}
       propertyPath: m_Name
       value: SM_ENV_WhiteRoom2_001
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 54d19ae151e92e643ab499f52d7c1ef0, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -625,7 +649,7 @@ GameObject:
   - component: {fileID: 2120745821}
   - component: {fileID: 2120745820}
   - component: {fileID: 2120745819}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DEBUG_CAMERA_BALL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -758,9 +782,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 699239994413352938, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 974945301589363488, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147640051834674470, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1866503842397915429, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_Name
       value: Ball
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866503842397915429, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2540255334108401789, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: cameraToFace
@@ -776,23 +816,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2834381915148263997, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: movementDirection.y
-      value: -1
+      value: 0.1
       objectReference: {fileID: 0}
-    - target: {fileID: 7951521741393365922, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
+    - target: {fileID: 2834381915148263997, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: movementDirection.z
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7227132871817962556, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.89
+      value: -12.27
       objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.08
+      value: 23.2
       objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.94
+      value: -11.9
       objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalRotation.w

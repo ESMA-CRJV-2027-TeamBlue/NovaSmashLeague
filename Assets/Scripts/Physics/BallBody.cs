@@ -7,6 +7,8 @@ using UnityEngine.Events;
 public class BallBody : PhysicsBody
 {
     [Header("Behaviour")]
+    [Tooltip("Layers to collide with when moving")]
+    public LayerMask collideWithLayer;
     [Tooltip("The current direction of the ball")]
     public Vector3 movementDirection;
     [Tooltip("The current speed of the ball, in unit/second")]
@@ -70,8 +72,9 @@ public class BallBody : PhysicsBody
         if(disablePhysics) return;
         
         currentFramePosition = rigidbody.position;
+        
         // TODO : overlap event
-        var overlapCount = Physics.OverlapSphereNonAlloc(currentFramePosition, halfExtent, _overlapBodies);
+        var overlapCount = Physics.OverlapSphereNonAlloc(currentFramePosition, halfExtent, _overlapBodies, collideWithLayer);
         Vector3 depenetrationMovement = Vector3.zero;
         for(int i=0; i<overlapCount; i++)
         {
@@ -100,6 +103,8 @@ public class BallBody : PhysicsBody
             CheckCollisionAhead();
         }
         rigidbody.position = currentFramePosition;
+        
+        // Clear ignored bodies
         foreach (var body in _collisionBodiesToIgnoreThisFrame)
         {
             if (body.TryGetComponent(out Collider otherCollider))
@@ -131,7 +136,7 @@ public class BallBody : PhysicsBody
     {
         Vector3 nextMovement = movementDirection.normalized * remainingFrameDistance;
         if(
-            Physics.SphereCast(currentFramePosition, halfExtent, movementDirection.normalized, out RaycastHit hit, remainingFrameDistance+_skinWidth, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+            Physics.SphereCast(currentFramePosition, halfExtent+_skinWidth, movementDirection.normalized, out RaycastHit hit, remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore)
             && hit.collider.TryGetComponent(out CollisionBody body)
         )
         {
@@ -153,10 +158,41 @@ public class BallBody : PhysicsBody
     public void Bounce(RaycastHit hit)
     {
         Vector3 normal = PhysicsSystem.CleanVector3(hit.normal).normalized;
-        currentFramePosition = hit.point + (normal * halfExtent);
+        currentFramePosition += movementDirection.normalized * hit.distance;
         remainingFrameDistance -= hit.distance;
-        Vector3 reflect = PhysicsSystem.CleanVector3(Vector3.Reflect(movementDirection, hit.normal)).normalized;
+        Vector3 reflect = PhysicsSystem.CleanVector3(Vector3.Reflect(movementDirection.normalized, normal)).normalized;
         movementDirection = reflect;
+        
+        // Force depenetration after bouncing
+        // If we don't take care of that, the next SphereCast might go through a wall because of overlapping
+        var overlapCount = Physics.OverlapSphereNonAlloc(currentFramePosition, halfExtent, _overlapBodies, collideWithLayer);
+        Vector3 depenetrationMovement = Vector3.zero;
+        for(int i=0; i<overlapCount; i++)
+        {
+            Collider otherCollider = _overlapBodies[i];
+            if (otherCollider == collider) continue;
+            if (otherCollider.TryGetComponent(out CollisionBody collisionBody))
+            {
+                if (collisionBody.bodyType == BodyType.Wall)
+                {
+                    var hasPenetration = Physics.ComputePenetration(collider, currentFramePosition,
+                        Quaternion.identity, otherCollider,
+                        collisionBody.transform.position, collisionBody.transform.rotation,
+                        out var depenetrationDirection, out var depenetrationDistance);
+                    if(hasPenetration)
+                    {
+                        depenetrationMovement += depenetrationDirection * (depenetrationDistance);
+                    }
+                    else
+                    {
+                        // In case the overlap is not deep enough to trigger ComputePenetration
+                        depenetrationMovement += normal * _skinWidth;
+                    }
+                }
+            }
+        }
+
+        currentFramePosition += depenetrationMovement;
         
         OnBounce?.Invoke(hit.point);
     }
@@ -272,16 +308,60 @@ public class BallBody : PhysicsBody
         while (copy_remainingFrameDistance > 0f && currentIteration++ < MAX_CAST_ITERATIONS)
         {
             Vector3 nextMovement = copy_movementDirection.normalized * copy_remainingFrameDistance;
-            if(Physics.SphereCast(copy_currentFramePosition, halfExtent, copy_movementDirection.normalized, out RaycastHit hit, copy_remainingFrameDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            if(Physics.SphereCast(copy_currentFramePosition, halfExtent+_skinWidth, copy_movementDirection.normalized, out RaycastHit hit, copy_remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore))
             {
-                if(hit.collider.TryGetComponent(out CollisionBody body) && body.bodyType==BodyType.Wall)
+                if(hit.collider.TryGetComponent(out CollisionBody body))
                 {
                     // Copy of Bounce
                     Vector3 normal = PhysicsSystem.CleanVector3(hit.normal).normalized;
-                    copy_currentFramePosition = hit.point + (normal * halfExtent);
+                    copy_currentFramePosition += hit.distance * copy_movementDirection.normalized;
                     copy_remainingFrameDistance -= hit.distance;
-                    Vector3 reflect = PhysicsSystem.CleanVector3(Vector3.Reflect(copy_movementDirection, hit.normal)).normalized;
+                    Vector3 reflect = PhysicsSystem.CleanVector3(Vector3.Reflect(copy_movementDirection, normal)).normalized;
                     copy_movementDirection = reflect;
+                    
+                    // Check overlap
+                    if (Physics.OverlapSphere(copy_currentFramePosition, halfExtent, collideWithLayer)
+                            .Length > 0)
+                    {
+                        Debug.Log($"Overlap BEFORE correction on iteration {currentIteration}");
+                    }
+                    
+                    var overlapCount = Physics.OverlapSphereNonAlloc(copy_currentFramePosition, halfExtent, _overlapBodies, collideWithLayer);
+                    Vector3 depenetrationMovement = Vector3.zero;
+                    for(int i=0; i<overlapCount; i++)
+                    {
+                        Collider otherCollider = _overlapBodies[i];
+                        if (otherCollider == collider) continue;
+                        if (otherCollider.TryGetComponent(out CollisionBody collisionBody))
+                        {
+                            if (collisionBody.bodyType == BodyType.Wall)
+                            {
+                                var hasPenetration = Physics.ComputePenetration(collider, copy_currentFramePosition,
+                                    Quaternion.identity, otherCollider,
+                                    collisionBody.transform.position, collisionBody.transform.rotation,
+                                    out var depenetrationDirection, out var depenetrationDistance);
+                                Debug.Log($"Depenetration for iteration {currentIteration}: {hasPenetration} { depenetrationDirection } * {depenetrationDistance}");
+                                if(hasPenetration)
+                                {
+                                    depenetrationMovement += depenetrationDirection * (depenetrationDistance+_skinWidth);
+                                }
+                                else
+                                {
+                                    depenetrationMovement += normal * _skinWidth;
+                                }
+                            }
+                        }
+                    }
+
+                    copy_currentFramePosition += depenetrationMovement;
+                    
+                    // Check overlap
+                    if (Physics.OverlapSphere(copy_currentFramePosition, halfExtent, collideWithLayer)
+                            .Length > 0)
+                    {
+                        Debug.Log($"Overlap AFTER correction on iteration {currentIteration}");
+                    }
+                    
                     bounceSpots.Add(copy_currentFramePosition);
                 }
             }
@@ -291,6 +371,7 @@ public class BallBody : PhysicsBody
                 copy_remainingFrameDistance = 0f;
             }
             trajectorySteps.Add(copy_currentFramePosition);
+
         }
         
         var lastStep = trajectorySteps[0];
@@ -306,12 +387,14 @@ public class BallBody : PhysicsBody
             Gizmos.DrawRay(lastStep, trajectoryStep-lastStep);
             lastStep = trajectoryStep;
         }
-        Gizmos.color = Color.orange;
+        
         foreach (var spot in bounceSpots)
         {
+            Gizmos.color = Physics.CheckSphere(spot, halfExtent, collideWithLayer) ? Color.purple : Color.orange;
             Gizmos.DrawWireSphere(spot, halfExtent);
         }
-        Gizmos.color = Color.green;
+        
+        Gizmos.color = Physics.CheckSphere(copy_currentFramePosition, halfExtent, collideWithLayer) ? Color.magenta : Color.green;
         Gizmos.DrawWireSphere(copy_currentFramePosition, halfExtent);
     }
 
