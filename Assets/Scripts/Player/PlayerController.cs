@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -8,6 +9,7 @@ public class PlayerController : MonoBehaviour
 {
     private PlayerBody _body;
     private PlayerInput _playerInput;
+    public List<PlayerAttack> attacks;
     
     [Tooltip("Buffer time for inputs")]
     public float bufferTime = 0.1f;
@@ -30,6 +32,9 @@ public class PlayerController : MonoBehaviour
         // Jump action consuming
         _body.OnJumped.AddListener(ConsumePressedJump);
         _body.OnExtraJumped.AddListener(ConsumePressedJump);
+        
+        // Attack action inputs
+        _playerInput.pressedAttack1.AddListener(OnPressedAttack1);
     }
 
     private void OnDisable()
@@ -103,5 +108,14 @@ public class PlayerController : MonoBehaviour
         _body.shouldJump = false;
         _body.shouldExtraJump = false;
         _body.shouldFloat = false;
+    }
+
+    /// <summary>
+    /// Launches the first attack. Does not guaranty it will trigger (cooldown, etc.)
+    /// </summary>
+    private void OnPressedAttack1()
+    {
+        if(attacks.Count > 0)
+            attacks[0].TryAttack();
     }
 }

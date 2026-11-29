@@ -39,6 +39,8 @@ public class BallBody : PhysicsBody
     [Header("Events / feedbacks")]
     [Tooltip("Emitted when the ball collides with something. Gives the CollisionBody we collided with, and the RaycastHit of the collision.")]
     public UnityEvent<CollisionBody, RaycastHit> OnBodyCollision;
+    [Tooltip("Emitted when the ball overlaps with something at start of a physics step. Gives the CollisionBody we collided with.")]
+    public UnityEvent<CollisionBody> OnBodyOverlap;
     [Tooltip("Emitted when the ball changes its speed level. Gives the current speed level and the maximum (starts at 0).")]
     public UnityEvent<int, int> OnSpeedLevelChanged;
     [Tooltip("Emitted when the ball start its impact phase")]
@@ -91,6 +93,10 @@ public class BallBody : PhysicsBody
                         depenetrationMovement += depenetrationDirection * (depenetrationDistance+_skinWidth);
                     }
                 }
+                else
+                {
+                    OnBodyOverlap?.Invoke(collisionBody);
+                }
             }
         }
 
@@ -130,7 +136,7 @@ public class BallBody : PhysicsBody
 
     /// <summary>
     /// Tries to move in the current direction from the current position
-    /// Reacts to any CollisionBody founf along the way by firing OnBodyCollisionEvent
+    /// Reacts to any CollisionBody found along the way by firing OnBodyCollisionEvent
     /// </summary>
     public void CheckCollisionAhead()
     {

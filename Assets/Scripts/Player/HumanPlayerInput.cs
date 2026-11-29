@@ -48,7 +48,11 @@ public class HumanPlayerInput : MonoBehaviour
             {
                 _playerInput.releasedJump.Invoke();
             }
-            _playerInput.pressedAttack1 = Mouse.current.leftButton.wasPressedThisFrame;
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                _playerInput.pressedAttack1.Invoke();
+            }
             _playerInput.pressedAttack2 = Mouse.current.rightButton.wasPressedThisFrame;
             _playerInput.pressedBlock = Input.GetKeyDown(KeyCode.E);
         }
@@ -63,7 +67,12 @@ public class HumanPlayerInput : MonoBehaviour
             {
                 _playerInput.releasedJump.Invoke();
             }
-            _playerInput.pressedAttack1 = Gamepad.all[gamepadIndex].buttonWest.wasPressedThisFrame || Gamepad.all[gamepadIndex].rightShoulder.wasPressedThisFrame;
+
+            if (Gamepad.all[gamepadIndex].buttonWest.wasPressedThisFrame ||
+                Gamepad.all[gamepadIndex].rightShoulder.wasPressedThisFrame)
+            {
+                _playerInput.pressedAttack1.Invoke();
+            }
             _playerInput.pressedAttack2 = Gamepad.all[gamepadIndex].buttonNorth.wasPressedThisFrame || Gamepad.all[gamepadIndex].rightTrigger.wasPressedThisFrame;
             _playerInput.pressedBlock = Gamepad.all[gamepadIndex].buttonEast.wasPressedThisFrame || Gamepad.all[gamepadIndex].leftShoulder.wasPressedThisFrame;
         }

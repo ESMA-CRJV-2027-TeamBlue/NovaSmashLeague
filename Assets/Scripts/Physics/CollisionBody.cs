@@ -9,5 +9,6 @@ public enum BodyType
 {
     Wall,
     Player,
-    Ball
+    Ball,
+    HitZone
 }
