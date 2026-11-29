@@ -7,10 +7,10 @@ public class CameraFollow : MonoBehaviour
     #region Components
     [Header("Components needed :")]
     [Tooltip("Ball gameObject.")]
-    [SerializeField] private GameObject _ball;
+    public GameObject _ball;
     private Rigidbody _ballRb;
     [Tooltip("Player gameObject's transform.")]
-    [SerializeField] private Transform _player;
+    public Transform _player;
     [Tooltip("Camera Pivot On player gameObject's transform.")]
     [SerializeField] private Transform _pivotOnPlayer;
     [Tooltip("Camera Pivot Offset from player gameObject's transform.")]

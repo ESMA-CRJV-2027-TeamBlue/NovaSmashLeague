@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3518cbf0c39c14d4581e78bf6d19781a, type: 3}
   m_Name: PlayerMovementMetrics_Standard
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementMetricsSO
+  characterName: Standard
   groundAcceleration: 90
   groundFriction: 90
   maxgroundSpeed: 20

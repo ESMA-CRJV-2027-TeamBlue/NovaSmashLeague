@@ -3,6 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SO_PlayerMovementMetrics", menuName = "Scriptable Objects/SO_PlayerMovementMetrics")]
 public class SO_PlayerMovementMetrics : ScriptableObject
 {
+    [Header("Name Metrics :")]
+    [Tooltip("Name of the type of character's metrics.")]
+    public string characterName;
     [Header("Ground movement")]
     [Tooltip("How fast the speed changes on ground")]
     public float groundAcceleration = 50f;
