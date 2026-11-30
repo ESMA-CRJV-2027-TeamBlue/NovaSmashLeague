@@ -119,6 +119,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1320263269061693100}
   - {fileID: 699239994413352938}
   m_Father: {fileID: 8112569318770349144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -253,6 +254,18 @@ MonoBehaviour:
           m_StringArgument: IMPACT
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2971125592765816143}
+        m_TargetAssemblyTypeName: DEBUG_BallSound, Assembly-CSharp
+        m_MethodName: PlayHitSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: IMPACT
+          m_BoolArgument: 0
+        m_CallState: 2
   OnImpactEnded:
     m_PersistentCalls:
       m_Calls:
@@ -298,6 +311,18 @@ MonoBehaviour:
           m_StringArgument: BOUNCE
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2971125592765816143}
+        m_TargetAssemblyTypeName: DEBUG_BallSound, Assembly-CSharp
+        m_MethodName: PlayBounceSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: BOUNCE
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1089848898345574550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,6 +348,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionBody
   bodyType: 2
+--- !u!1 &1954874814223687443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1320263269061693100}
+  - component: {fileID: 2971125592765816143}
+  m_Layer: 0
+  m_Name: DEBUG_BallSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1320263269061693100
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954874814223687443}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.52948, y: -0.77633, z: -15.9349}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7438327206915565272}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2971125592765816143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954874814223687443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c239204912bc2f4d8abbfc0747d44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DEBUG_BallSound
+  bounceSound: {fileID: 8300000, guid: c0131a94f3ed0bf4a888b96e4efdb1b1, type: 3}
+  hitSounds:
+  - {fileID: 8300000, guid: 2086781c2e6566d40a90e359b7c9a721, type: 3}
+  - {fileID: 8300000, guid: f8b03066848bee04fa4f14f9e632feb6, type: 3}
 --- !u!1001 &6182534851702170050
 PrefabInstance:
   m_ObjectHideFlags: 0

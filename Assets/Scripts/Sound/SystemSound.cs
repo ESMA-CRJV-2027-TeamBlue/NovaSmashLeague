@@ -163,6 +163,8 @@ public class SystemSound : MonoBehaviour
         audioSource.resource = audioClip;
         audioSource.panStereo = stereoValue;
         audioSource.volume = volume;
+        // TODO make this a parameter
+        audioSource.pitch = Random.Range(0.9f, 1.1f);
         audioSource.PlayOneShot(audioClip);
         StartCoroutine(LifeTimeSound(instance, audioClip.length));
     }
