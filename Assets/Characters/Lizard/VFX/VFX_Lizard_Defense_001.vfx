@@ -131,31 +131,13 @@ MonoBehaviour:
     - model: {fileID: 8926484042661615505}
       id: 0
       isStickyNote: 0
-    - model: {fileID: 8926484042661615507}
-      id: 0
-      isStickyNote: 0
     - model: {fileID: 8926484042661615511}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615526}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615629}
       id: 0
       isStickyNote: 0
     - model: {fileID: 8926484042661615585}
       id: 0
       isStickyNote: 0
-    - model: {fileID: 8926484042661615587}
-      id: 0
-      isStickyNote: 0
     - model: {fileID: 8926484042661615632}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615652}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615654}
       id: 0
       isStickyNote: 0
     - model: {fileID: 8926484042661615646}
@@ -785,7 +767,7 @@ MonoBehaviour:
   m_Children:
   - {fileID: 8926484042661615102}
   - {fileID: 8926484042661615105}
-  m_UIPosition: {x: 4676, y: 4254}
+  m_UIPosition: {x: 4677, y: 4254}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -807,7 +789,7 @@ MonoBehaviour:
   useAlphaClipping: 0
   generateMotionVector: 0
   excludeFromTUAndAA: 0
-  sortingPriority: 4
+  sortingPriority: 0
   m_SubOutputs:
   - {fileID: 8926484042661615104}
   useBaseColorMap: 3
@@ -1085,7 +1067,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: UnityEngine.AnimationCurve, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"frames":[{"time":0.0,"value":0.0,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":0.1487017124891281,"value":3.0,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":0.4000000059604645,"value":3.0,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":1.0,"value":0.0,"inTangent":-1.125554084777832,"outTangent":-1.125554084777832,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false}],"preWrapMode":8,"postWrapMode":8,"version":1}'
+      m_SerializableObject: '{"frames":[{"time":0.0,"value":0.0,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":0.15000000596046448,"value":3.0,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":0.4000000059604645,"value":3.0,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":1.0,"value":0.0,"inTangent":-1.125554084777832,"outTangent":-1.125554084777832,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false}],"preWrapMode":8,"postWrapMode":8,"version":1}'
     m_Space: -1
   m_Property:
     name: curve
@@ -8561,7 +8543,7 @@ MonoBehaviour:
   useAlphaClipping: 0
   generateMotionVector: 0
   excludeFromTUAndAA: 0
-  sortingPriority: 1
+  sortingPriority: 0
   m_SubOutputs:
   - {fileID: 8926484042661615667}
   useBaseColorMap: 3
