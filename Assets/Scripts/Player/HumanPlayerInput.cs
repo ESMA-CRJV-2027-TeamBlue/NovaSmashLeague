@@ -11,6 +11,9 @@ public class HumanPlayerInput : MonoBehaviour
     public bool isGamepad;
     [Tooltip("If the player uses a gamepad, which one is it (0 = first controller)")]
     public int gamepadIndex;
+    [Tooltip("The time to ellapse between two error messages (e.g. controller unplugged)")]
+    [SerializeField] private float _timeBetweenErrorDisplay = 5f;
+    private float _nextTimeErrorDisplay = 0f;
     
     private void Start()
     {
@@ -22,6 +25,17 @@ public class HumanPlayerInput : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Check device is available
+        if (isGamepad && gamepadIndex >= Gamepad.all.Count)
+        {
+            if (Time.time > _nextTimeErrorDisplay)
+            {
+                Debug.LogError($"Gamepad not found. Make sure the controller with index {gamepadIndex} is plugged in.");
+                _nextTimeErrorDisplay = Time.time + _timeBetweenErrorDisplay;
+            }
+            return;
+        }
+        
         // Movements
         Vector2 currentDirection;
         if(!isGamepad)
