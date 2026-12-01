@@ -25,6 +25,7 @@ public class PlayerBody : PhysicsBody
     [Tooltip("Indicates to the body it should float whenever possible")]
     public bool shouldFloat;
     private bool _onGround;
+    private float _lastTimeOnGround;
     private int _extraJumpsRemaining;
     
     // Properties used to facilitate physics casts
@@ -59,6 +60,8 @@ public class PlayerBody : PhysicsBody
         // Init data for this frame
         _currentFramePosition = rigidbody.position;
         _onGround = Physics.CapsuleCast(_capsulePoint1, _capsulePoint2, _extentX, Vector3.down, out var groundHit, _groundCheckLength, LayerMask.GetMask("Wall"));
+        // For coyote jump
+        if (_onGround) _lastTimeOnGround = Time.fixedTime;
         _currentFrameMovementRemaining = Vector3.zero;
 
         #region Compute new horizontal velocity
@@ -98,7 +101,7 @@ public class PlayerBody : PhysicsBody
         {
             _extraJumpsRemaining = movementMetrics.extraJumps;
             _currentVerticalSpeed = 0f;
-            // Normal jump
+            // Normal jump without coyote time
             if (shouldJump)
             {
                 _currentVerticalSpeed = movementMetrics.jumpForce;
@@ -109,8 +112,14 @@ public class PlayerBody : PhysicsBody
         {
             float targetVerticalSpeed = movementMetrics.maxFallSpeed;
             float verticalAcceleration = movementMetrics.gravityForce;
+            // Normal jump with coyote time
+            if (shouldJump && _lastTimeOnGround + movementMetrics.coyoteTime >= Time.fixedTime)
+            {
+                _currentVerticalSpeed = movementMetrics.jumpForce;
+                OnJumped.Invoke();
+            }
             // Extra jump
-            if (shouldExtraJump && _extraJumpsRemaining > 0)
+            else if (shouldExtraJump && _extraJumpsRemaining > 0)
             {
                 _currentVerticalSpeed = movementMetrics.jumpForce;
                 _extraJumpsRemaining--;

@@ -31,6 +31,8 @@ public class SO_PlayerMovementMetrics : ScriptableObject
     public float floatFactor = 0.5f;
     [Tooltip("Number of extra jumps available (1 = double jump)")]
     public int extraJumps = 1;
+    [Tooltip("The time allowed to jump even after leaving the ground for a short duration")]
+    public float coyoteTime = 0.25f;
     
     [Header("Calculation helpers")]
     [ContextMenuItem("ComputeMetrics",  "ComputeMetrics")]

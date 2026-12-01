@@ -24,5 +24,6 @@ MonoBehaviour:
   fallMultiplier: 3
   floatFactor: 0.3
   extraJumps: 1
+  coyoteTime: 0.25
   jumpHeight: 4.5
   jumpApexTime: 0.5
