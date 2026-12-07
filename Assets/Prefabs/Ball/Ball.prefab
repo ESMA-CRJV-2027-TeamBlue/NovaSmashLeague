@@ -136,7 +136,6 @@ GameObject:
   - component: {fileID: 7951521741393365922}
   - component: {fileID: 2834381915148263997}
   - component: {fileID: 1089848898345574550}
-  - component: {fileID: 8509717812035876471}
   m_Layer: 6
   m_Name: Ball
   m_TagString: Untagged
@@ -221,7 +220,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df54c20d661f5d74bad0016c68bb0110, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallBody
+  collider: {fileID: 0}
   disablePhysics: 0
+  bodyType: 2
+  OnBodyCollision:
+    m_PersistentCalls:
+      m_Calls: []
+  OnBodyOverlap:
+    m_PersistentCalls:
+      m_Calls: []
   collideWithLayer:
     serializedVersion: 2
     m_Bits: 640
@@ -230,12 +237,6 @@ MonoBehaviour:
   damage: 0
   ballPreset: {fileID: 11400000, guid: 72ee39f148752b343acd9942d1cd5b02, type: 2}
   _skinWidth: 0.01
-  OnBodyCollision:
-    m_PersistentCalls:
-      m_Calls: []
-  OnBodyOverlap:
-    m_PersistentCalls:
-      m_Calls: []
   OnSpeedLevelChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -335,19 +336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f445c558e908c34f878ba16733f44a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallController
---- !u!114 &8509717812035876471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866503842397915429}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a295b9646bf3234796c5fda1c5fa3dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CollisionBody
-  bodyType: 2
+  ballBody: {fileID: 0}
 --- !u!1 &1954874814223687443
 GameObject:
   m_ObjectHideFlags: 0

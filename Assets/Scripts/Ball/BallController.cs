@@ -1,53 +1,46 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(BallBody))]
 public class BallController : MonoBehaviour
 {
-    private BallBody ballBody;
+    [HideInInspector]
+    public BallBody ballBody;
     
     private void Awake()
     {
         ballBody = GetComponent<BallBody>();
     }
-
+    
     private void OnEnable()
     {
         ballBody.OnBodyCollision.AddListener(OnBallBodyCollision);
         ballBody.OnBodyOverlap.AddListener(OnBallBodyOverlap);
     }
-    
-    private void OnBallBodyCollision(CollisionBody collisionBody, RaycastHit hit)
+
+    private void OnDisable()
     {
-        switch (collisionBody.bodyType)
-        {
-            case BodyType.Wall:
-                ballBody.Bounce(hit);
-                break;
-            case BodyType.Player:
-                ballBody.IgnoreBodyThisFrame(collisionBody);
-                break;
-            case BodyType.HitZone:
-                HitBall(hit.normal, 1);
-                break;
-        }
+        ballBody.OnBodyCollision.RemoveListener(OnBallBodyCollision);
+        ballBody.OnBodyOverlap.RemoveListener(OnBallBodyOverlap);
     }
 
-    private void OnBallBodyOverlap(CollisionBody collisionBody)
+    /// <summary>
+    /// Calls the collision system to handle a collision with another body
+    /// </summary>
+    /// <param name="collisionBody">The body we collided with</param>
+    /// <param name="hit">The RaycastHit created from the collision</param>
+    private void OnBallBodyCollision(PhysicsBody collisionBody, RaycastHit hit)
     {
-        switch (collisionBody.bodyType)
-        {
-            case BodyType.Wall:
-                Debug.Log("Should not happen");
-                break;
-            case BodyType.Player:
-                ballBody.IgnoreBodyThisFrame(collisionBody);
-                break;
-            case BodyType.HitZone:
-                HitBall(ballBody.transform.position - collisionBody.transform.position, 1);
-                // TODO have each body react with their own code
-                collisionBody.GetComponent<HitZone>().Deactivate();
-                break;
-        }
+        CollisionSystem.Instance.ResolveCollision(ballBody, collisionBody, hit);
+    }
+
+    /// <summary>
+    /// Calls the collision system to handle an overlap with another body
+    /// </summary>
+    /// <param name="collisionBody">The body we overlapped with</param>
+    private void OnBallBodyOverlap(PhysicsBody collisionBody)
+    {
+        CollisionSystem.Instance.ResolveOverlap(ballBody, collisionBody);
     }
     
     public void HitBall(Vector3 hitDirection, int deltaSpeedLevel = 0)

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -16,6 +15,10 @@ public class PlayerBody : PhysicsBody
     
     // Indications of how the body should react
     [Header("Behaviour")]
+    [Tooltip("Layers to collide with when moving")]
+    public LayerMask collideWithLayer;
+    [Tooltip("Layers to know if were standing on ground")]
+    public LayerMask groundLayer;
     [Tooltip("What direction should the body should, in world coordinates")]
     public Vector2 worldGroundDirection;
     [Tooltip("Indicates to the body it should jump whenever possible")]
@@ -24,7 +27,10 @@ public class PlayerBody : PhysicsBody
     public bool shouldExtraJump;
     [Tooltip("Indicates to the body it should float whenever possible")]
     public bool shouldFloat;
+    
+    // Internal physics behaviour
     private bool _onGround;
+    private RaycastHit _groundHit;
     private float _lastTimeOnGround;
     private int _extraJumpsRemaining;
     
@@ -57,16 +63,18 @@ public class PlayerBody : PhysicsBody
     {
         if (disablePhysics) return;
         
-        // Init data for this frame
         _currentFramePosition = rigidbody.position;
-        _onGround = Physics.CapsuleCast(_capsulePoint1, _capsulePoint2, _extentX, Vector3.down, out var groundHit, _groundCheckLength, LayerMask.GetMask("Wall"));
+        
+        // Initial overlaps
+        // TODO
+        
+        // Init data for this frame
+        _onGround = Physics.CapsuleCast(_capsulePoint1, _capsulePoint2, _extentX, Vector3.down, out _groundHit, _groundCheckLength, groundLayer);
         // For coyote jump
         if (_onGround) _lastTimeOnGround = Time.fixedTime;
         _currentFrameMovementRemaining = Vector3.zero;
 
         #region Compute new horizontal velocity
-        // = transform.right *  localGroundDirection.x + transform.forward * localGroundDirection.y;
-        //worldGroundDirection = new Vector2(worldGroundDirection.x, worldGroundDirection.z).normalized;
         Vector2 wantedVelocity = worldGroundDirection * movementMetrics.maxgroundSpeed;
         
         // Base acceleration when we want to move
@@ -89,7 +97,7 @@ public class PlayerBody : PhysicsBody
         Vector3 movement = new Vector3(_currentGroundVelocity.x, 0, _currentGroundVelocity.y) * deltaTime;
         if (_onGround)
         {
-            movement = Vector3.ProjectOnPlane(movement, groundHit.normal);
+            movement = Vector3.ProjectOnPlane(movement, _groundHit.normal);
         }
         
         _currentFrameMovementRemaining += movement;
@@ -145,41 +153,62 @@ public class PlayerBody : PhysicsBody
         // Collide and slide on bodies along the way
         while (_currentFrameMovementRemaining.magnitude > 0.01f && currentIteration++ < MAX_CAST_ITERATIONS)
         {
-            if (Physics.CapsuleCast(
-                    _capsulePoint1,
-                    _capsulePoint2,
-                    _extentX,
-                    _currentFrameMovementRemaining.normalized, out var hit,
-                    _currentFrameMovementRemaining.magnitude + _skinWidth))
-            {
-                Vector3 hitNormal = hit.normal;
-                if (_onGround && hitNormal.y < 0 )
-                {
-                    hitNormal = Vector3.ProjectOnPlane(hitNormal, groundHit.normal);
-                }
-                // https://nvidia-omniverse.github.io/PhysX/physx/5.2.1/docs/GeometryQueries.html
-                // Capsule cast picks a hit point towards the manifold center of the two meshes colliding, so we cannot use hit.point
-                // Hit distance already accounts for the radius of the capsule
-                _currentFramePosition += Mathf.Max(0f, hit.distance - _skinWidth) * _currentFrameMovementRemaining.normalized;
-                Vector3 project = PhysicsSystem
-                    .CleanVector3(Vector3.ProjectOnPlane(_currentFrameMovementRemaining, hitNormal));
-                _currentFrameMovementRemaining = project;
-                
-            }
-            else
-            {
-                _currentFramePosition += _currentFrameMovementRemaining;
-                _currentFrameMovementRemaining = Vector3.zero;
-            }
+            CheckCollisionAhead();
         }
-        
-        // Not really working
-        // Depenetrate();
         
         rigidbody.position = _currentFramePosition;
 
         #endregion
         
+    }
+    
+    /// <summary>
+    /// Tries to move in the current direction from the current position
+    /// Reacts to any PhysicsBody found along the way by firing OnBodyCollisionEvent
+    /// </summary>
+    public void CheckCollisionAhead()
+    {
+        if (
+            Physics.CapsuleCast(
+                _capsulePoint1,
+                _capsulePoint2,
+                _extentX,
+                _currentFrameMovementRemaining.normalized,
+                out var hit,
+                _currentFrameMovementRemaining.magnitude + _skinWidth,
+                collideWithLayer)
+            && hit.collider.TryGetComponent(out PhysicsBody body)
+        )
+        {
+            // Reaction to the collision is handled externally
+            OnBodyCollision?.Invoke(body, hit);
+        }
+        else
+        {
+            // If no collision occured, move normally
+            _currentFramePosition += _currentFrameMovementRemaining;
+            _currentFrameMovementRemaining = Vector3.zero;
+        }
+    }
+
+    /// <summary>
+    /// Slide along a body from which a collision occured
+    /// </summary>
+    /// <param name="hit">The RaycastHit resulting from the collision with another body</param>
+    public void Slide(RaycastHit hit)
+    {
+        Vector3 hitNormal = hit.normal;
+        if (_onGround && hitNormal.y < 0 )
+        {
+            hitNormal = Vector3.ProjectOnPlane(hitNormal, _groundHit.normal);
+        }
+        // https://nvidia-omniverse.github.io/PhysX/physx/5.2.1/docs/GeometryQueries.html
+        // Capsule cast picks a hit point towards the manifold center of the two meshes colliding, so we cannot use hit.point
+        // Hit distance already accounts for the radius of the capsule
+        _currentFramePosition += Mathf.Max(0f, hit.distance - _skinWidth) * _currentFrameMovementRemaining.normalized;
+        Vector3 project = PhysicsSystem
+            .CleanVector3(Vector3.ProjectOnPlane(_currentFrameMovementRemaining, hitNormal));
+        _currentFrameMovementRemaining = project;
     }
 
     /// <summary>

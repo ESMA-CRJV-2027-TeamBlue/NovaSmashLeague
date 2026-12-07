@@ -7,7 +7,8 @@ using UnityEngine;
 [RequireComponent(typeof(HumanPlayerInput))]
 public class PlayerController : MonoBehaviour
 {
-    private PlayerBody _body;
+    [HideInInspector]
+    public PlayerBody playerBody;
     private PlayerInput _playerInput;
 
     [Tooltip("The pivot used for movement reference")]
@@ -24,7 +25,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         // Init internal references 
-        _body = GetComponent<PlayerBody>();
+        playerBody = GetComponent<PlayerBody>();
         _playerInput = GetComponent<PlayerInput>();
     }
 
@@ -34,11 +35,15 @@ public class PlayerController : MonoBehaviour
         _playerInput.pressedJump.AddListener(OnPressedJump);
         _playerInput.releasedJump.AddListener(OnReleasedJump);
         // Jump action consuming
-        _body.OnJumped.AddListener(ConsumePressedJump);
-        _body.OnExtraJumped.AddListener(ConsumePressedJump);
+        playerBody.OnJumped.AddListener(ConsumePressedJump);
+        playerBody.OnExtraJumped.AddListener(ConsumePressedJump);
         
         // Attack action inputs
         _playerInput.pressedAttack1.AddListener(OnPressedAttack1);
+        
+        // Body collisions and overlap
+        playerBody.OnBodyCollision.AddListener(OnPlayerBodyCollision);
+        playerBody.OnBodyOverlap.AddListener(OnPlayerBodyOverlap);
     }
 
     private void OnDisable()
@@ -48,15 +53,41 @@ public class PlayerController : MonoBehaviour
         _playerInput.pressedJump.RemoveListener(OnPressedJump);
         _playerInput.pressedJump.RemoveListener(OnReleasedJump);
         // Jump action consuming
-        _body.OnJumped.RemoveListener(ConsumePressedJump);
-        _body.OnExtraJumped.RemoveListener(ConsumePressedJump);
+        playerBody.OnJumped.RemoveListener(ConsumePressedJump);
+        playerBody.OnExtraJumped.RemoveListener(ConsumePressedJump);
+        
+        // Attack action inputs
+        _playerInput.pressedAttack1.RemoveListener(OnPressedAttack1);
+        
+        // Body collisions and overlap
+        playerBody.OnBodyCollision.RemoveListener(OnPlayerBodyCollision);
+        playerBody.OnBodyOverlap.RemoveListener(OnPlayerBodyOverlap);
     }
 
     private void Update()
     {
         // Continuously updates the movement inputs
         Vector3 groundDirection3D = pivot.right * _playerInput.rawDirection.x + pivot.forward * _playerInput.rawDirection.y;
-        _body.worldGroundDirection = new Vector2(groundDirection3D.x, groundDirection3D.z).normalized;
+        playerBody.worldGroundDirection = new Vector2(groundDirection3D.x, groundDirection3D.z).normalized;
+    }
+
+    /// <summary>
+    /// Calls the collision system to handle a collision with another body
+    /// </summary>
+    /// <param name="collisionBody">The body we collided with</param>
+    /// <param name="hit">The RaycastHit created from the collision</param>
+    private void OnPlayerBodyCollision(PhysicsBody collisionBody, RaycastHit hit)
+    {
+        CollisionSystem.Instance.ResolveCollision(playerBody, collisionBody, hit);
+    }
+
+    /// <summary>
+    /// Calls the collision system to handle an overlap with another body
+    /// </summary>
+    /// <param name="collisionBody">The body we overlapped with</param>
+    private void OnPlayerBodyOverlap(PhysicsBody collisionBody)
+    {
+        CollisionSystem.Instance.ResolveOverlap(playerBody, collisionBody);
     }
     
     /// <summary>
@@ -66,9 +97,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnPressedJump()
     {
-        _body.shouldJump = true;
-        _body.shouldExtraJump = true;
-        _body.shouldFloat = true;
+        playerBody.shouldJump = true;
+        playerBody.shouldExtraJump = true;
+        playerBody.shouldFloat = true;
         // Reset current couroutine state
         if (_pressedJumpBufferingCoroutine != null)
         {
@@ -86,7 +117,7 @@ public class PlayerController : MonoBehaviour
     private IEnumerator JumpBufferCoroutine()
     {
         yield return new WaitForSeconds(bufferTime);
-        _body.shouldExtraJump = false;
+        playerBody.shouldExtraJump = false;
         _pressedJumpBufferingCoroutine = null;
     }
     
@@ -96,7 +127,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void ConsumePressedJump()
     {
-        _body.shouldExtraJump = false;
+        playerBody.shouldExtraJump = false;
         if (_pressedJumpBufferingCoroutine != null)
         {
             StopCoroutine(_pressedJumpBufferingCoroutine);
@@ -110,9 +141,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnReleasedJump()
     {
-        _body.shouldJump = false;
-        _body.shouldExtraJump = false;
-        _body.shouldFloat = false;
+        playerBody.shouldJump = false;
+        playerBody.shouldExtraJump = false;
+        playerBody.shouldFloat = false;
     }
 
     /// <summary>

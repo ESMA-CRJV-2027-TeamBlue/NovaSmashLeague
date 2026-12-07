@@ -1,25 +1,24 @@
-using System;
 using UnityEngine;
 
-public class HitZone : CollisionBody
+public class HitZone : PhysicsBody
 {
     private MeshRenderer _meshRenderer;
-    private Rigidbody _rigidbody;
-    
-    private void Awake()
+
+    protected override void Awake()
     {
+        base.Awake();
         _meshRenderer = GetComponent<MeshRenderer>();
-        _rigidbody = GetComponent<Rigidbody>();
     }
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
         Deactivate();
     }
 
     public void Activate()
     {
-        _rigidbody.detectCollisions = true;
+        rigidbody.detectCollisions = true;
         Color c = Color.blue;
         c.a = 0.5f;
         _meshRenderer.material.color = c;
@@ -27,7 +26,7 @@ public class HitZone : CollisionBody
 
     public void Deactivate()
     {
-        _rigidbody.detectCollisions = false;
+        rigidbody.detectCollisions = false;
         Color c = Color.red;
         c.a = 0.3f;
         _meshRenderer.material.color = c; 
