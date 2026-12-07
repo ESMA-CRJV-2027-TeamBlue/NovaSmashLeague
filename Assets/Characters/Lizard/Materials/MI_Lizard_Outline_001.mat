@@ -26,11 +26,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _LineWidthMax: 0.0086
-    - _LineWidthMin: 0.0115
-    - _NoiseIntensity: 2.57
-    - _NoiseScale: 24.5
-    - _NoiseSpeed: 2.72
+    - _LineWidthMax: 0.0673
+    - _LineWidthMin: 0.0262
+    - _NoiseIntensity: 2
+    - _NoiseScale: 25
+    - _NoiseSpeed: 3
     m_Colors:
     - _OutlineColor: {r: 0.18153614, g: 0.07097722, b: 0.2735849, a: 1}
   m_BuildTextureStacks: []
