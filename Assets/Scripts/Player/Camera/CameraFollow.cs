@@ -1,6 +1,5 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Jobs;
+using System.Collections;
 
 public class CameraFollow : MonoBehaviour
 {
@@ -31,6 +30,8 @@ public class CameraFollow : MonoBehaviour
     [Tooltip("DEBUG Variable simulating the ballSpeed value.")]
     public int _ballSpeedDebug;
 
+    public float gapAngleLimitDEBUG;
+
     private float rotationX = 0f;
     #endregion
 
@@ -48,7 +49,7 @@ public class CameraFollow : MonoBehaviour
         _isApex = ApexFollowCondition();
         if (_isApex)
         {
-            ApexFollowPolish();
+            ApexFollow();
         }
         else
         {
@@ -73,54 +74,14 @@ public class CameraFollow : MonoBehaviour
         Vector3 direction = _ball.transform.position - _pivotOnPlayer.transform.position;
         direction.y = 0f;
         Quaternion TargetRotation = Quaternion.LookRotation(direction);
-        Quaternion rotation = Quaternion.Lerp(_pivotOnPlayer.rotation, TargetRotation, Mathf.Lerp(_cameraParameters._dampingRotationFollow, _cameraParameters._dampingRotationFollow * 10, 1- _ballSpeedDebug / 10f) * Time.deltaTime);
+        Quaternion rotation = Quaternion.Lerp(_pivotOnPlayer.rotation, TargetRotation, Mathf.Lerp(_cameraParameters.dampingRotationFollow, _cameraParameters.dampingRotationFollow * 10, 1- _ballSpeedDebug / 10f) * Time.deltaTime);
         _pivotOnPlayer.eulerAngles = new Vector3(_pivotOnPlayer.localEulerAngles.x, rotation.eulerAngles.y, 0f);
-    }
-
-    /// <summary>
-    /// Move the camera on Y, from the ball position in the viewport, to follow the ball verticaly.
-    /// </summary>
-    private void OffsetYOLD()
-    {
-        Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
-        float ecartHightBallPlyaer = _ball.transform.position.y - _player.position.y;
-
-        if (ecartHightBallPlyaer < -2f || ecartHightBallPlyaer > 2f)
-        {
-            if ((ballScreenPosition.y > 0.8f && transform.localPosition.y < _cameraParameters._maxCameraHeight) || (ballScreenPosition.y < 0.8f && transform.localPosition.y > _cameraParameters._minCameraHeight) )
-            {
-                float newHight = transform.localPosition.y + (_ballRb.linearVelocity.y * Mathf.Lerp(_cameraParameters._dampingOffsetFollow, _cameraParameters._dampingOffsetFollow * 10, 1 - _ballSpeedDebug / 10f));
-                transform.localPosition = new Vector3(transform.localPosition.x,Mathf.Clamp(newHight, _cameraParameters._minCameraHeight, _cameraParameters._maxCameraHeight) , transform.localPosition.z);
-            }
-        }
     }
 
     private void OffsetY()
     {
-        Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
+        // bug et modife similaire au Apex Follow
 
-        Vector3 unrotatedBallPosition = Quaternion.AngleAxis(-_camera.transform.localEulerAngles.x, _camera.transform.right) * _ball.transform.position;
-        Vector3 unrotatedCameraPosition = Quaternion.AngleAxis(-_camera.transform.localEulerAngles.x, _camera.transform.right) * _camera.transform.position;
-        float offsetP = 0.5f;
-        Vector3 targetPosition = new Vector3(0f, _pivotOffset.localPosition.y, 0f);
-
-        if (ballScreenPosition.y > _cameraParameters._topLimitToOffset)
-        {
-            float Y = unrotatedBallPosition.y - unrotatedCameraPosition.y;
-            float delta = Y - ((_cameraParameters._topLimitToOffset - offsetP) * Y) / (ballScreenPosition.y-offsetP);
-            targetPosition = _pivotOffset.localPosition + Vector3.up * delta;
-        }
-        else if (ballScreenPosition.y < _cameraParameters._bottomLimitToOffset)
-        {
-            float Y = unrotatedBallPosition.y - unrotatedCameraPosition.y;
-            float delta = Y - ((_cameraParameters._bottomLimitToOffset- offsetP) *Y) / (ballScreenPosition.y- offsetP);
-            targetPosition = _pivotOffset.localPosition + Vector3.up * delta;
-        }
-        _pivotOffset.localPosition = new Vector3(_pivotOffset.localPosition.x, Mathf.Clamp(targetPosition.y, _cameraParameters._minCameraHeight, _cameraParameters._maxCameraHeight), _pivotOffset.localPosition.z);
-    }
-
-    private void OffsetYPolish()
-    {
         Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
 
         Vector3 unrotatedBallPosition = Quaternion.AngleAxis(-_camera.transform.localEulerAngles.x, _camera.transform.right) * Quaternion.AngleAxis(-_pivotOffset.localEulerAngles.x, _pivotOffset.right) * _ball.transform.position;
@@ -129,19 +90,19 @@ public class CameraFollow : MonoBehaviour
         float offsetP = 0.5f;
         Vector3 targetPosition = new Vector3(0f, _pivotOffset.localPosition.y, 0f);
 
-        if (ballScreenPosition.y > _cameraParameters._topLimitToOffset)
+        if (ballScreenPosition.y > _cameraParameters.topLimitToOffset)
         {
             float Y = unrotatedBallPosition.y - unrotatedCameraPosition.y;
-            float delta = Y - ((_cameraParameters._topLimitToOffset - offsetP) * Y) / (ballScreenPosition.y - offsetP);
+            float delta = Y - ((_cameraParameters.topLimitToOffset - offsetP) * Y) / (ballScreenPosition.y - offsetP);
             targetPosition = _pivotOffset.localPosition + Vector3.up * delta;
         }
-        else if (ballScreenPosition.y < _cameraParameters._bottomLimitToOffset)
+        else if (ballScreenPosition.y < _cameraParameters.bottomLimitToOffset)
         {
             float Y = unrotatedBallPosition.y - unrotatedCameraPosition.y;
-            float delta = Y - ((_cameraParameters._bottomLimitToOffset - offsetP) * Y) / (ballScreenPosition.y - offsetP);
+            float delta = Y - ((_cameraParameters.bottomLimitToOffset - offsetP) * Y) / (ballScreenPosition.y - offsetP);
             targetPosition = _pivotOffset.localPosition + Vector3.up * delta;
         }
-        _pivotOffset.localPosition = new Vector3(_pivotOffset.localPosition.x, Mathf.Clamp(targetPosition.y, _cameraParameters._minCameraHeight, _cameraParameters._maxCameraHeight), _pivotOffset.localPosition.z);
+        _pivotOffset.localPosition = new Vector3(_pivotOffset.localPosition.x, Mathf.Clamp(targetPosition.y, _cameraParameters.minCameraHeight, _cameraParameters.maxCameraHeight), _pivotOffset.localPosition.z);
     }
 
     /// <summary>
@@ -158,8 +119,8 @@ public class CameraFollow : MonoBehaviour
     /// <returns>Camera rotation X value (float).</returns>
     private float ComputeMaxXAngleForHeight()
     {
-        float percent = _player.position.y / (_cameraParameters._maxPositionYInArena - _cameraParameters._minPositionYInArena);
-        float rotationX = Mathf.Lerp(_cameraParameters._minCameraRotationX, _cameraParameters._maxCameraRotationX, percent);
+        float percent = _player.position.y / (_cameraParameters.maxPositionYInArena - _cameraParameters.minPositionYInArena);
+        float rotationX = Mathf.Lerp(_cameraParameters.minCameraRotationX, _cameraParameters.maxCameraRotationX, percent);
         return rotationX;
     }
 
@@ -173,7 +134,7 @@ public class CameraFollow : MonoBehaviour
         Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
         if (!_isApex)
         {
-            if(_pivotOffset.localPosition.y >= _cameraParameters._maxCameraHeight && ballScreenPosition.y >= _cameraParameters._BallPositionToViewportApexFollow)
+            if(_pivotOffset.localPosition.y >= _cameraParameters.maxCameraHeight && ballScreenPosition.y >= _cameraParameters.BallPositionToViewportApexFollow)
             {
                 newApex = true;
             }
@@ -182,73 +143,73 @@ public class CameraFollow : MonoBehaviour
         {
             var refAngle = _pivotOffset.eulerAngles.x;
             if (refAngle > 180f) refAngle -= 360f;
-            //if(ballScreenPosition.y < _cameraParameters._BallPositionToViewportApexFollow-0.1f)
-            if (refAngle >= _maxAngleX)
+            else if (refAngle < -180f) refAngle += 360f;
+            float AngleGap = _maxAngleX - refAngle;
+            if (AngleGap <= gapAngleLimitDEBUG)
             {
+                Debug.Log("Apex OUT !");
                 newApex = false;
             }
         }
-        //if(_isApex && Mathf.DeltaAngle(_pivotOffset.localEulerAngles.x, _maxAngleX) <0.01f)
-        //{
-        //    _isApex = false;
-        //}
-        //else if (!_isApex && _pivotOffset.localPosition.y >= _cameraParameters._maxCameraHeight && ballScreenPosition.y >= _cameraParameters._BallPositionToViewportApexFollow)
-        //{
-        //    _isApex = true;
-        //}
         return newApex;
-    }
+    } 
 
     /// <summary>
     /// Apex Follow that permite to follow the ball when the normal follow get to his limit.
     /// </summary>
     private void ApexFollow()
     {
-        Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
-        if (ballScreenPosition.y > 0.9f)
-        {
-            float rotationA = Mathf.Atan2(_cameraParameters._BallPositionToViewportApexFollow - 0.5f, -transform.localPosition.z) * Mathf.Rad2Deg - 10f;
-            float rotationB = Mathf.Atan2(ballScreenPosition.y - 0.5f, -transform.localPosition.z) * Mathf.Rad2Deg - 10f;
-            float targetRotationX = rotationB - rotationA;
-            rotationX = _pivotOffset.localEulerAngles.x - targetRotationX;
-            if (rotationX > 180f) rotationX -= 360f;
-            _pivotOffset.localEulerAngles = new Vector3(Mathf.Clamp(rotationX, _cameraParameters._minCameraRotationXApexFollow, ComputeMaxXAngleForHeight()), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);
-        }
-        else if (ballScreenPosition.y < 0.8f)
-        {
-            float rotationA = Mathf.Atan2(_cameraParameters._BallPositionToViewportApexFollow - 0.5f, -transform.localPosition.z) * Mathf.Rad2Deg + 10f;
-            float rotationB = Mathf.Atan2(ballScreenPosition.y - 0.5f, -transform.localPosition.z) * Mathf.Rad2Deg + 10f;
-            float targetRotationX = rotationB - rotationA;
-            rotationX = _pivotOffset.localEulerAngles.x - targetRotationX;
-            if (rotationX > 180f) rotationX -= 360f;
-            _pivotOffset.localEulerAngles = new Vector3(Mathf.Clamp(rotationX, _cameraParameters._minCameraRotationXApexFollow, ComputeMaxXAngleForHeight()), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);
-        }
-    }
+        float tmpCameraLocalRotationX = _camera.transform.localRotation.x;
+        if (tmpCameraLocalRotationX > 180f) tmpCameraLocalRotationX -= 360f;
+        else if (tmpCameraLocalRotationX < -180f) tmpCameraLocalRotationX += 360f;
 
-    /// <summary>
-    /// Apex Follow that permite to follow the ball when the normal follow get to his limit.
-    /// </summary>
-    private void ApexFollowPolish()
-    {
-        Vector3 unrotatedBallPosition = Quaternion.AngleAxis(-_camera.transform.localEulerAngles.x, _camera.transform.right) * Quaternion.AngleAxis(-_pivotOffset.localEulerAngles.x, _pivotOffset.right) * _ball.transform.position;
-        Vector3 unrotatedCameraPivotPosition = Quaternion.AngleAxis(-_camera.transform.localEulerAngles.x, _camera.transform.right) * Quaternion.AngleAxis(-_pivotOffset.localEulerAngles.x, _pivotOffset.right) * _pivotOffset.position;
-        Vector3 unrotatedCameraPosition = Quaternion.AngleAxis(-_camera.transform.localEulerAngles.x, _camera.transform.right) * Quaternion.AngleAxis(-_pivotOffset.localEulerAngles.x, _pivotOffset.right) * transform.position;
+        float tmpPivotOffsetRotationX = _pivotOffset.localEulerAngles.x;
+        if (tmpPivotOffsetRotationX > 180f) tmpPivotOffsetRotationX -= 360f;
+        else if (tmpPivotOffsetRotationX < -180f) tmpPivotOffsetRotationX += 360f;
+
+        Vector3 unrotatedBallPosition = Quaternion.AngleAxis(-tmpCameraLocalRotationX, _camera.transform.right) * Quaternion.AngleAxis(-tmpPivotOffsetRotationX, _pivotOffset.right) * _ball.transform.position;
+        Vector3 unrotatedCameraPivotPosition = Quaternion.AngleAxis(-tmpCameraLocalRotationX, _camera.transform.right) * Quaternion.AngleAxis(-tmpPivotOffsetRotationX, _pivotOffset.right) * _pivotOffset.position;
+        Vector3 unrotatedCameraPosition = Quaternion.AngleAxis(-tmpCameraLocalRotationX, _camera.transform.right) * Quaternion.AngleAxis(-tmpPivotOffsetRotationX, _pivotOffset.right) * transform.position;
         float offsetP = 0.5f;
         Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
 
-        if (ballScreenPosition.y > _cameraParameters._BallPositionToViewportApexFollow || ballScreenPosition.y < _cameraParameters._BallPositionToViewportApexFollow)
+        if (ballScreenPosition.y > _cameraParameters.BallPositionToViewportApexFollow || ballScreenPosition.y < _cameraParameters.BallPositionToViewportApexFollow)
         {
+            // Bug quand la balle passe en dessous de 0.5 a l'écran
             float Y = unrotatedBallPosition.y - unrotatedCameraPivotPosition.y;
-            float delta = Y - ((_cameraParameters._BallPositionToViewportApexFollow - offsetP) * Y) / (ballScreenPosition.y - offsetP);
+            float delta = 0f;
+            if (ballScreenPosition.y <= 0.5f)
+            {
+                delta = Y - ((_cameraParameters.BallPositionToViewportApexFollow - offsetP) * Y) / (ballScreenPosition.y);
+            }
+            else
+            {
+                delta = Y - ((_cameraParameters.BallPositionToViewportApexFollow - offsetP) * Y) / (ballScreenPosition.y - offsetP);
+            }
             float distance = Vector3.Distance(unrotatedCameraPosition, unrotatedBallPosition);
 
             float targetRotation = Mathf.Atan2(delta, distance) * Mathf.Rad2Deg;
             
             rotationX = Mathf.DeltaAngle(targetRotation,_pivotOffset.localEulerAngles.x);
             // Damping PlaceHolder
-            //rotationX = Mathf.Lerp(rotationX, _pivotOffset.localEulerAngles.x, Mathf.Lerp(0f, _cameraParameters._dampingApexFollow,_ballSpeedDebug / 10f) * Time.deltaTime);
-            //rotationX = Mathf.Lerp(_pivotOffset.localEulerAngles.x, rotationX, Mathf.Lerp(_cameraParameters._dampingApexFollow, _cameraParameters._dampingApexFollow * 10f, 1 - _ballSpeedDebug / 10f) * Time.deltaTime);
-            _pivotOffset.transform.localEulerAngles = new Vector3(Mathf.Clamp(rotationX, _cameraParameters._minCameraRotationXApexFollow, _maxAngleX), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);
+
+            //Quaternion rotation = new Quaternion(0f,0f,0f,0f);
+            //rotation.eulerAngles = new Vector3(rotationX, 0f, 0f);
+            //rotationX = Quaternion.Lerp(rotation, _pivotOffset.rotation, Mathf.Lerp(0f,_cameraParameters.dampingApexFollow,_ballSpeedDebug/10f)).eulerAngles.x * Time.deltaTime;
+            if (rotationX > 180f) rotationX -= 360f;
+            else if (rotationX < -180f) rotationX += 360f;
+            float tmpPivotAngleX = _pivotOffset.localEulerAngles.x;
+            if (tmpPivotAngleX > 180f) tmpPivotAngleX -= 360f;
+            else if (tmpPivotAngleX < -180f) tmpPivotAngleX += 360f;
+            rotationX = Mathf.Lerp(rotationX, tmpPivotAngleX, Mathf.Lerp(0f, _cameraParameters.dampingApexFollow,_ballSpeedDebug / 10f) * Time.deltaTime);
+            //rotationX = Mathf.Lerp(_pivotOffset.localEulerAngles.x, rotationX, Mathf.Lerp(_cameraParameters.dampingApexFollow, _cameraParameters.dampingApexFollow * 10f, 1 - _ballSpeedDebug / 10f) * Time.deltaTime);
+            //float ecartRotation = Mathf.Abs(rotationX) - Mathf.Abs(_pivotOffset.localEulerAngles.x);
+            //if (ecartRotation <= -5f || ecartRotation >= 5f)
+            //{
+            //    Debug.Log("Ecart Trop Grand !!!");
+            //    rotationX = _pivotOffset.localEulerAngles.x;
+            //}
+            _pivotOffset.transform.localEulerAngles = new Vector3(Mathf.Clamp(rotationX, _cameraParameters.minCameraRotationXApexFollow, _maxAngleX), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);
         }
     }
 
@@ -259,7 +220,7 @@ public class CameraFollow : MonoBehaviour
         GUI.Label(new Rect(500f, 50f, 800f, 100f), "Local pivot euleur X Value : " + _pivotOffset.localEulerAngles.x);
         GUI.Label(new Rect(500f, 70f, 800f, 100f), "isApex : " + _isApex);
         GUI.Label(new Rect(500f, 110f, 800f, 100f), "Current camera height : " + _pivotOffset.localPosition.y);
-        GUI.Label(new Rect(500f, 130f, 800f, 100f), "Max camera height : " + _cameraParameters._maxCameraHeight);
+        GUI.Label(new Rect(500f, 130f, 800f, 100f), "Max camera height : " + _cameraParameters.maxCameraHeight);
     }
 
     /// <summary>
