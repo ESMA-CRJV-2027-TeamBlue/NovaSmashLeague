@@ -5,11 +5,13 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(PlayerBody))]
 [RequireComponent(typeof(HumanPlayerInput))]
+[RequireComponent(typeof(HealthComponent))]
 public class PlayerController : MonoBehaviour
 {
     [HideInInspector]
     public PlayerBody playerBody;
     private PlayerInput _playerInput;
+    private HealthComponent _healthComponent;
 
     [Tooltip("The pivot used for movement reference")]
     public Transform pivot;
@@ -18,6 +20,8 @@ public class PlayerController : MonoBehaviour
     
     [Tooltip("Buffer time for inputs")]
     public float bufferTime = 0.1f;
+
+    [Header("Debug")] public Vector3 respawnPosition;
     
     private Coroutine _pressedJumpBufferingCoroutine;
     private Coroutine _releasedJumpBufferingCoroutine;
@@ -27,6 +31,9 @@ public class PlayerController : MonoBehaviour
         // Init internal references 
         playerBody = GetComponent<PlayerBody>();
         _playerInput = GetComponent<PlayerInput>();
+        _healthComponent = GetComponent<HealthComponent>();
+        
+        if(respawnPosition==Vector3.zero) respawnPosition = transform.position;
     }
 
     private void OnEnable()
@@ -44,6 +51,9 @@ public class PlayerController : MonoBehaviour
         // Body collisions and overlap
         playerBody.OnBodyCollision.AddListener(OnPlayerBodyCollision);
         playerBody.OnBodyOverlap.AddListener(OnPlayerBodyOverlap);
+        
+        // Health component events
+        _healthComponent.OnDeath.AddListener(OnPlayerDeath);
     }
 
     private void OnDisable()
@@ -62,6 +72,9 @@ public class PlayerController : MonoBehaviour
         // Body collisions and overlap
         playerBody.OnBodyCollision.RemoveListener(OnPlayerBodyCollision);
         playerBody.OnBodyOverlap.RemoveListener(OnPlayerBodyOverlap);
+        
+        // Health component events
+        _healthComponent.OnDeath.RemoveListener(OnPlayerDeath);
     }
 
     private void Update()
@@ -153,5 +166,20 @@ public class PlayerController : MonoBehaviour
     {
         if(attacks.Count > 0)
             attacks[0].TryAttack();
+    }
+
+    /// <summary>
+    /// Reacts to player's death
+    /// Instantly respawn
+    /// TODO: play death animation and disable controls
+    /// </summary>
+    private void OnPlayerDeath()
+    {
+        playerBody.HardReset(respawnPosition);
+    }
+
+    public void GetHitByBall(BallController ballController)
+    {
+        _healthComponent.TakeDamage(ballController.ballBody.damage);
     }
 }

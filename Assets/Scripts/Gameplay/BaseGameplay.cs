@@ -14,7 +14,12 @@ public class BaseGameplay : MonoBehaviour
         // Player + Wall
         CollisionSystem.Instance.collisionBehaviours.Add(new BodyTypePair(BodyType.Player, BodyType.Wall), CollisionPlayerWall);
         CollisionSystem.Instance.overlapBehaviours.Add(new BodyTypePair(BodyType.Player, BodyType.Wall), OverlapPlayerWall);
+        // Ball + Player
+        CollisionSystem.Instance.collisionBehaviours.Add(new BodyTypePair(BodyType.Ball, BodyType.Player), CollisionBallPlayer);
+        CollisionSystem.Instance.overlapBehaviours.Add(new BodyTypePair(BodyType.Ball, BodyType.Player), OverlapBallPlayer);
     }
+    
+    #region Ball + Hitzone
     
     /// <summary>
     /// A BallBody collides with a HitZone.
@@ -28,7 +33,7 @@ public class BaseGameplay : MonoBehaviour
     {
         BallController ballController = ballBody.GetComponent<BallController>();
         HitZone hitZone = hitZoneBody.GetComponent<HitZone>();
-        ballController.HitBall(hit.normal, 1);
+        ballController.Hit(hit.normal, 1);
         hitZone.Deactivate();
     }
     
@@ -43,10 +48,13 @@ public class BaseGameplay : MonoBehaviour
     {
         BallController ballController = ballBody.GetComponent<BallController>();
         HitZone hitZone = hitZoneBody.GetComponent<HitZone>();
-        ballController.HitBall(ballBody.transform.position - hitZoneBody.transform.position, 1);
+        ballController.Hit(ballBody.transform.position - hitZoneBody.transform.position, 1);
         hitZone.Deactivate();
     }
+    
+    #endregion
 
+    #region Ball + Wall
     /// <summary>
     /// A BallBody collides with a wall.
     /// The ball needs to bounce off of the collision normal.
@@ -57,8 +65,8 @@ public class BaseGameplay : MonoBehaviour
     /// <param name="hit">The RaycastHit corresponding to the collision</param>
     private void CollisionBallWall(PhysicsBody ballBody, PhysicsBody wallBody, RaycastHit hit)
     {
-        BallController ballController = ballBody.GetComponent<BallController>();
-        ballController.ballBody.Bounce(hit);
+        BallBody ball =  ballBody as BallBody;
+        ball?.Bounce(hit);
     }
     
     /// <summary>
@@ -70,9 +78,13 @@ public class BaseGameplay : MonoBehaviour
     /// <param name="wallBody"></param>
     private void OverlapBallWall(PhysicsBody ballBody, PhysicsBody wallBody)
     {
-        BallController ballController = ballBody.GetComponent<BallController>();
-        ballController.ballBody.Depenetrate(wallBody, wallBody.GetComponent<PhysicsBody>().collider);
+        BallBody ball =  ballBody as BallBody;
+        ball?.Depenetrate(wallBody, wallBody.collider);
     }
+    
+    #endregion
+    
+    #region Player + Wall
     
     /// <summary>
     /// A PlayerBody collides with a wall.
@@ -84,8 +96,8 @@ public class BaseGameplay : MonoBehaviour
     /// <param name="hit">The RaycastHit corresponding to the collision</param>
     private void CollisionPlayerWall(PhysicsBody playerBody, PhysicsBody wallBody, RaycastHit hit)
     {
-        PlayerBody player = playerBody.GetComponent<PlayerBody>();
-        player.Slide(hit);
+        PlayerBody player = playerBody as PlayerBody;
+        player?.Slide(hit);
     }
     
     /// <summary>
@@ -97,6 +109,65 @@ public class BaseGameplay : MonoBehaviour
     /// <param name="wallBody"></param>
     private void OverlapPlayerWall(PhysicsBody playerBody, PhysicsBody wallBody)
     {
-        Debug.LogError("Player is overlapping wall, implement tihs !");
+        Debug.LogError("Player is overlapping wall, implement this !");
     }
+    
+    #endregion
+    
+    #region Ball + Player
+
+    /// <summary>
+    /// A ball collides with a player.
+    /// If they have the same team, or if the ball is neutral, the ball ignore the player and continues.
+    /// If they have a different team, the ball hits the player, takes its color and bunts
+    /// </summary>
+    /// <param name="ballBody"></param>
+    /// <param name="playerBody"></param>
+    /// <param name="hit"></param>
+    private void CollisionBallPlayer(PhysicsBody ballBody, PhysicsBody playerBody, RaycastHit hit)
+    {
+        PlayerController playerController = playerBody.GetComponent<PlayerController>();
+        BallController ballController = ballBody.GetComponent<BallController>();
+        BallBody ball = ballBody as BallBody;
+        // TODO replace with team comparison
+        bool shouldHitPlayer = false;
+        if (shouldHitPlayer)
+        {
+            ball?.IgnoreBodyThisFrame(playerBody);
+        }
+        else
+        {
+            ball?.SnapAndStop(hit);
+            ballController.Bunt();
+            playerController.GetHitByBall(ballController);
+        }
+    }
+
+    /// <summary>
+    /// A ball overlaps with a player.
+    /// If they have the same team, or if the ball is neutral, the ball ignore the player and continues.
+    /// If they have a different team, the ball hits the player, takes its color and bunts
+    /// </summary>
+    /// <param name="ballBody"></param>
+    /// <param name="playerBody"></param>
+    private void OverlapBallPlayer(PhysicsBody ballBody, PhysicsBody playerBody)
+    {
+        PlayerController playerController = playerBody.GetComponent<PlayerController>();
+        BallController ballController = ballBody.GetComponent<BallController>();
+        BallBody ball = ballBody as BallBody;
+        // TODO replace with team comparison
+        bool shouldHitPlayer = false;
+        if (shouldHitPlayer)
+        {
+            ball?.IgnoreBodyThisFrame(playerBody);
+        }
+        else
+        {
+            ball?.FullStop();
+            ballController.Bunt();
+            playerController.GetHitByBall(ballController);
+        }
+    }
+    
+    #endregion
 }

@@ -237,20 +237,47 @@ public class BallBody : PhysicsBody
     /// <param name="hit">The RaycastHit to snap at</param>
     public void SnapAndStop(RaycastHit hit)
     {
-        Vector3 normal = PhysicsSystem.CleanVector3(hit.normal).normalized;
-        currentFramePosition = hit.point + (normal * halfExtent);
+        currentFramePosition += movementDirection.normalized * hit.distance;
+        remainingFrameDistance = 0;
+    }
+    
+    /// <summary>
+    /// Snaps the ball to a world posiiton for the remaining of the frame
+    /// End the movement but does not change the speed
+    /// </summary>
+    /// <param name="position">The position to snap at</param>
+    public void SnapAndStop(Vector3 position)
+    {
+        currentFramePosition = position;
         remainingFrameDistance = 0;
     }
 
     /// <summary>
-    /// Change the speed level index
-    /// Cannot go outside the range of available speedLevels
-    /// If called for a hit, should be paired with <see cref="Impact"/> and <see cref="Decay"/>
+    /// Completely stops the ball in place for the remaining of the physics frame
+    /// </summary>
+    public void FullStop()
+    {
+        remainingFrameDistance = 0f;
+    }
+
+    /// <summary>
+    /// Changes the speed level index with a delta
     /// </summary>
     /// <param name="delta">How much to add or subtract from the current speed level index</param>
     public void ChangeSpeedLevel(int delta)
     {
-        _currentSpeedIndex = Math.Clamp(_currentSpeedIndex + delta, 0, ballPreset.speedLevels.Count - 1);
+        SetSpeedLevel(_currentSpeedIndex + delta);
+    }
+
+    /// <summary>
+    /// Sets the speed level index
+    /// Cannot go outside the range of available speedLevels
+    /// If called for a hit, should be paired with <see cref="Impact"/> and <see cref="Decay"/>
+    /// </summary>
+    /// <param name="speedLevel">The target speed level index</param>
+    public void SetSpeedLevel(int speedLevel)
+    {
+        _currentSpeedIndex = Math.Clamp(speedLevel, 0, ballPreset.speedLevels.Count - 1);
         _currentSpeedLevel = ballPreset.speedLevels[_currentSpeedIndex];
         speed = ballPreset.baseSpeed * _currentSpeedLevel.cruiseSpeed;
         damage =  ballPreset.baseDamage * _currentSpeedLevel.cruiseDamage;

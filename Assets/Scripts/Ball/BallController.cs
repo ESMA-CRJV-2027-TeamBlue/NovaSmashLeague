@@ -43,11 +43,27 @@ public class BallController : MonoBehaviour
         CollisionSystem.Instance.ResolveOverlap(ballBody, collisionBody);
     }
     
-    public void HitBall(Vector3 hitDirection, int deltaSpeedLevel = 0)
+    /// <summary>
+    /// Hit the ball towards a direction, changing its speed
+    /// </summary>
+    /// <param name="hitDirection">The world direction to hit the ball towards</param>
+    /// <param name="deltaSpeedLevel">The speed to add to current speed</param>
+    public void Hit(Vector3 hitDirection, int deltaSpeedLevel = 0)
     {
         ballBody.ChangeDirection(hitDirection);
         ballBody.ChangeSpeedLevel(deltaSpeedLevel);
         ballBody.Impact();
+        ballBody.Decay();
+    }
+
+    /// <summary>
+    /// Bunts the ball in place, making it go to the slowest speed level upwards without impact
+    /// </summary>
+    public void Bunt()
+    {
+        ballBody.ChangeDirection(Vector3.up);
+        ballBody.SetSpeedLevel(1);
+        ballBody.Decay();
     }
     
 }

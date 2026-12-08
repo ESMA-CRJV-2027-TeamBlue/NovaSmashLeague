@@ -9,7 +9,6 @@ public class HealthComponent : MonoBehaviour
 
     public UnityEvent OnDeath;
     public UnityEvent OnHealthChanged;
-    public UnityEvent OnHit;
     
     private void Start()
     {
@@ -17,9 +16,9 @@ public class HealthComponent : MonoBehaviour
         isAlive = true;
     }
 
-    public void GetHitByBall(BallBody ball)
+    public void TakeDamage(float damage)
     {
-        OnHit?.Invoke();
+        OnHealthChanged?.Invoke();
         Die();
     }
 

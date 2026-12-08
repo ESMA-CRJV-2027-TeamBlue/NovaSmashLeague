@@ -183,10 +183,6 @@ PrefabInstance:
       propertyPath: cameraToFace
       value: 
       objectReference: {fileID: 1069926308}
-    - target: {fileID: 5833425069130379787, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
-      propertyPath: bodyType
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6060319821528240545, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 27.16
@@ -1482,11 +1478,11 @@ PrefabInstance:
       objectReference: {fileID: 1069926308}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -29.5
+      value: -11.06
       objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.28
+      value: 9.94
       objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.z
