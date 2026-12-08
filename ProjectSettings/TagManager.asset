@@ -8,6 +8,7 @@ TagManager:
   - Player 2
   - Player 3
   - Player 4
+  - Debug
   layers:
   - Default
   - TransparentFX
@@ -15,10 +16,10 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Ball
+  - Wall
+  - Player
+  - EffectZone
   - 
   - 
   - 

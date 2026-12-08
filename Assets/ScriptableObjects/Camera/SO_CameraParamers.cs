@@ -16,6 +16,10 @@ public class SO_CameraParameters : ScriptableObject
     public float _maxCameraHeight;
     [Tooltip("Minimum hight on offset position on Y axis of the camera.")]
     public float _minCameraHeight;
+    [Tooltip("")]
+    public float _topLimitToOffset;
+    [Tooltip("")]
+    public float _bottomLimitToOffset;
     [Tooltip("Damping force of the camera Offset Follow In Y position.")]
     public float _dampingOffsetFollow;
     #endregion
@@ -32,7 +36,7 @@ public class SO_CameraParameters : ScriptableObject
     public float _minCameraRotationX;
     #endregion
 
-    #region Should
+    #region Apex
     [Header("Apex Follow Parameters :")]
     [Tooltip("Minimal X Rotation of the camera on the Apex Follow.")]
     public float _minCameraRotationXApexFollow;

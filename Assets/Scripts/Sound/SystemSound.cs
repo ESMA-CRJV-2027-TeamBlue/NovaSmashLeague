@@ -1,13 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor;
-using UnityEditor.ShaderGraph.Legacy;
-using UnityEditorInternal;
 using UnityEngine;
-using UnityEngine.Audio;
-using UnityEngine.Rendering;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(AudioSource))]
 [RequireComponent(typeof(PoolManager))]
@@ -169,6 +163,8 @@ public class SystemSound : MonoBehaviour
         audioSource.resource = audioClip;
         audioSource.panStereo = stereoValue;
         audioSource.volume = volume;
+        // TODO make this a parameter
+        audioSource.pitch = Random.Range(0.9f, 1.1f);
         audioSource.PlayOneShot(audioClip);
         StartCoroutine(LifeTimeSound(instance, audioClip.length));
     }

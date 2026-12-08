@@ -114,4 +114,8 @@ InitTestScene*.unity*
 # Unity samples
 Assets/Samples
 Assets/Samples.meta
+
+# Project specific
+Builds/
+ProfilerCaptures/
 .vsconfig
