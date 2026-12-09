@@ -30,6 +30,8 @@ public class CameraFollow : MonoBehaviour
     [Tooltip("DEBUG Variable simulating the ballSpeed value.")]
     public int _ballSpeedDebug;
 
+    private float _latestRotationX;
+
     public float gapAngleLimitDEBUG;
 
     private float rotationX = 0f;
@@ -178,13 +180,20 @@ public class CameraFollow : MonoBehaviour
             // Bug quand la balle passe en dessous de 0.5 a l'écran
             float Y = unrotatedBallPosition.y - unrotatedCameraPivotPosition.y;
             float delta = 0f;
+            /*
             if (ballScreenPosition.y <= 0.5f)
             {
-                delta = Y - ((_cameraParameters.BallPositionToViewportApexFollow - offsetP) * Y) / (ballScreenPosition.y);
+                delta = Y - ((_cameraParameters.BallPositionToViewportApexFollow - offsetP) * Y) / Mathf.Abs(ballScreenPosition.y - offsetP);
             }
             else
             {
                 delta = Y - ((_cameraParameters.BallPositionToViewportApexFollow - offsetP) * Y) / (ballScreenPosition.y - offsetP);
+            }
+            */
+            delta = Y - ((_cameraParameters.BallPositionToViewportApexFollow - offsetP) * Y) / (ballScreenPosition.y - offsetP);
+            if (ballScreenPosition.y < _cameraParameters.BallPositionToViewportApexFollow && delta > 0)
+            {
+                delta = (-delta);
             }
             float distance = Vector3.Distance(unrotatedCameraPosition, unrotatedBallPosition);
 
@@ -201,7 +210,11 @@ public class CameraFollow : MonoBehaviour
             float tmpPivotAngleX = _pivotOffset.localEulerAngles.x;
             if (tmpPivotAngleX > 180f) tmpPivotAngleX -= 360f;
             else if (tmpPivotAngleX < -180f) tmpPivotAngleX += 360f;
-            rotationX = Mathf.Lerp(rotationX, tmpPivotAngleX, Mathf.Lerp(0f, _cameraParameters.dampingApexFollow,_ballSpeedDebug / 10f) * Time.deltaTime);
+
+            float tmpDebug = Mathf.Lerp(0f, _cameraParameters.dampingApexFollow, _ballSpeedDebug / 10f);
+
+            float rotationXToApply = Mathf.Lerp(rotationX, tmpPivotAngleX, tmpDebug);
+            _latestRotationX = rotationX;
             //rotationX = Mathf.Lerp(_pivotOffset.localEulerAngles.x, rotationX, Mathf.Lerp(_cameraParameters.dampingApexFollow, _cameraParameters.dampingApexFollow * 10f, 1 - _ballSpeedDebug / 10f) * Time.deltaTime);
             //float ecartRotation = Mathf.Abs(rotationX) - Mathf.Abs(_pivotOffset.localEulerAngles.x);
             //if (ecartRotation <= -5f || ecartRotation >= 5f)
@@ -209,7 +222,7 @@ public class CameraFollow : MonoBehaviour
             //    Debug.Log("Ecart Trop Grand !!!");
             //    rotationX = _pivotOffset.localEulerAngles.x;
             //}
-            _pivotOffset.transform.localEulerAngles = new Vector3(Mathf.Clamp(rotationX, _cameraParameters.minCameraRotationXApexFollow, _maxAngleX), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);
+            _pivotOffset.transform.localEulerAngles = new Vector3(Mathf.Clamp(rotationXToApply, _cameraParameters.minCameraRotationXApexFollow, _maxAngleX), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);
         }
     }
 

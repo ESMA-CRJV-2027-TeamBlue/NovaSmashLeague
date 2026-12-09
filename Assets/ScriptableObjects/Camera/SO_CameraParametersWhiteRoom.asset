@@ -24,4 +24,4 @@ MonoBehaviour:
   minCameraRotationXApexFollow: -45
   minCameraPositionYApexFollow: -3
   BallPositionToViewportApexFollow: 0.8
-  dampingApexFollow: 0.5
+  dampingApexFollow: 0.8
