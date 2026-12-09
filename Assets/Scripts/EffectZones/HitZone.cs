@@ -31,4 +31,11 @@ public class HitZone : PhysicsBody
         c.a = 0.3f;
         _meshRenderer.material.color = c; 
     }
+
+    #region TMP
+    public Team GetTeamPlayer()
+    {
+        return gameObject.GetComponentInParent<PlayerController>().playerTeam;
+    }
+    #endregion
 }

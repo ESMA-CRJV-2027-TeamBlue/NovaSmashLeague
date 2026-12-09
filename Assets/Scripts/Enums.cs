@@ -1,5 +1,6 @@
 public enum Team
 {
+    Neutral,
     TeamA,
     TeamB,
 }

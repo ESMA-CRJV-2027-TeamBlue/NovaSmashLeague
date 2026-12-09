@@ -26,14 +26,33 @@ public class PlayerController : MonoBehaviour
     private Coroutine _pressedJumpBufferingCoroutine;
     private Coroutine _releasedJumpBufferingCoroutine;
 
+    #region Team
+    [Tooltip("Player's Team.")]
+    public Team playerTeam = Team.Neutral;
+
+    [Tooltip("Player's Mesh Renderer.")]
+    [SerializeField] private MeshRenderer _playerMeshRenderer;
+    
+    [Tooltip("Material's Team List.")]
+    [SerializeField] private List<Material> _TeamMaterials ;
+
+    #endregion
     private void Awake()
     {
         // Init internal references 
         playerBody = GetComponent<PlayerBody>();
         _playerInput = GetComponent<PlayerInput>();
         _healthComponent = GetComponent<HealthComponent>();
+        _playerMeshRenderer.material = GetTeamMaterial();
         
         if(respawnPosition==Vector3.zero) respawnPosition = transform.position;
+    }
+
+    private Material GetTeamMaterial()
+    {
+        if (playerTeam == Team.TeamA) return _TeamMaterials[1];
+        else if (playerTeam == Team.TeamB) return _TeamMaterials[2];
+        return _TeamMaterials[0];
     }
 
     private void OnEnable()

@@ -1,9 +1,21 @@
+using System.Collections.Generic;
 using System;
 using UnityEngine;
 
 [RequireComponent(typeof(BallBody))]
 public class BallController : MonoBehaviour
 {
+    [Tooltip("Ball possessed By Team.")]
+    public Team ballPossessedTeam = Team.Neutral;
+
+    #region Temporary
+    [Tooltip("Materials Team List.")]
+    [SerializeField] private List<Material> _materials;
+
+    [Tooltip("Meshe's Mesh Renderer.")]
+    [SerializeField] private MeshRenderer _ballMeshRenderer; 
+    #endregion
+
     [HideInInspector]
     public BallBody ballBody;
     
@@ -65,5 +77,27 @@ public class BallController : MonoBehaviour
         ballBody.SetSpeedLevel(1);
         ballBody.Decay();
     }
-    
+
+    /// <summary>
+    /// Change Team Possess.
+    /// </summary>
+    /// <param name="newTeam"></param>
+    public void ChangeTeam(Team newTeam)
+    {
+        ballPossessedTeam = newTeam;
+        _ballMeshRenderer.material = GetTeamMaterial(); // TMP
+    }
+
+    #region TMP
+    /// <summary>
+    /// Get the new team material in the list.
+    /// </summary>
+    /// <returns> New team material to apply.</returns>
+    private Material GetTeamMaterial()
+    {
+        if (ballPossessedTeam == Team.TeamA) return _materials[1];
+        else if (ballPossessedTeam == Team.TeamB) return _materials[2];
+        return _materials[0];
+    }
+    #endregion
 }
