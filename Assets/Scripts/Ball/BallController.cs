@@ -5,19 +5,19 @@ using UnityEngine;
 [RequireComponent(typeof(BallBody))]
 public class BallController : MonoBehaviour
 {
-    [Tooltip("Ball possessed By Team.")]
-    public Team ballPossessedTeam = Team.Neutral;
+    [HideInInspector]
+    public BallBody ballBody;
+    
+    #region Team
+    [Tooltip("The current team of the ball")]
+    public Team teamTag = Team.Neutral;
 
-    #region Temporary
     [Tooltip("Materials Team List.")]
     [SerializeField] private List<Material> _materials;
 
     [Tooltip("Meshe's Mesh Renderer.")]
     [SerializeField] private MeshRenderer _ballMeshRenderer; 
     #endregion
-
-    [HideInInspector]
-    public BallBody ballBody;
     
     private void Awake()
     {
@@ -84,8 +84,21 @@ public class BallController : MonoBehaviour
     /// <param name="newTeam"></param>
     public void ChangeTeam(Team newTeam)
     {
-        ballPossessedTeam = newTeam;
+        teamTag = newTeam;
         _ballMeshRenderer.material = GetTeamMaterial(); // TMP
+    }
+
+    /// <summary>
+    /// Decides wether the ball is hostile to one team or no.
+    /// When the ball is in Neutral, it is hostile to none.
+    /// When the ball is in Hostile, it is hostile to all.
+    /// Else, it is hostile to every other team.
+    /// </summary>
+    /// <param name="otherTeam">The team we want to know if the ball is hostile with</param>
+    /// <returns>true if hostile, else false</returns>
+    public bool IsHostileTo(Team otherTeam)
+    {
+        return teamTag==Team.Hostile || teamTag!= Team.Neutral && teamTag!=otherTeam;
     }
 
     #region TMP
@@ -95,8 +108,8 @@ public class BallController : MonoBehaviour
     /// <returns> New team material to apply.</returns>
     private Material GetTeamMaterial()
     {
-        if (ballPossessedTeam == Team.TeamA) return _materials[1];
-        else if (ballPossessedTeam == Team.TeamB) return _materials[2];
+        if (teamTag == Team.TeamA) return _materials[1];
+        else if (teamTag == Team.TeamB) return _materials[2];
         return _materials[0];
     }
     #endregion

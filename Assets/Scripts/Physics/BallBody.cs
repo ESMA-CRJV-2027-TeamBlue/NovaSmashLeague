@@ -36,8 +36,9 @@ public class BallBody : PhysicsBody
     private Vector3 currentFramePosition;
     private float remainingFrameDistance;
     private Vector3 depenetrationMovement;
-    private List<PhysicsBody> _physicsBodiesToIgnoreThisFrame = new List<PhysicsBody>();
+    private List<Collider> _collidersToIgnoreThisFrame = new List<Collider>();
     private Collider[] _overlapBodies = new Collider[10];
+    private RaycastHit[] _collideHits = new RaycastHit[10];
     
     #endregion
 
@@ -94,7 +95,7 @@ public class BallBody : PhysicsBody
         // Init data for this frame
         remainingFrameDistance = speed * deltaTime;
         int currentIteration = 0;
-        _physicsBodiesToIgnoreThisFrame.Clear();
+        _collidersToIgnoreThisFrame.Clear();
         
         // Main movement loop
         while (remainingFrameDistance > 0f && currentIteration++ < MAX_CAST_ITERATIONS)
@@ -104,13 +105,7 @@ public class BallBody : PhysicsBody
         rigidbody.position = currentFramePosition;
         
         // Clear ignored bodies
-        foreach (var body in _physicsBodiesToIgnoreThisFrame)
-        {
-            if (body.TryGetComponent(out Collider otherCollider))
-            {
-                otherCollider.attachedRigidbody.detectCollisions = true;
-            }
-        }
+        _collidersToIgnoreThisFrame.Clear();
     }
 
     public void Depenetrate(PhysicsBody collisionBody, Collider otherCollider)
@@ -154,11 +149,7 @@ public class BallBody : PhysicsBody
     /// <param name="body">The PhysicsBody to ignore</param>
     public void IgnoreBodyThisFrame(PhysicsBody body)
     {
-        if (body.TryGetComponent(out Collider otherCollider))
-        {
-            otherCollider.attachedRigidbody.detectCollisions = false;
-        }
-        _physicsBodiesToIgnoreThisFrame.Add(body);
+        _collidersToIgnoreThisFrame.Add(body.collider);
     }
 
     /// <summary>
@@ -168,10 +159,7 @@ public class BallBody : PhysicsBody
     public void CheckCollisionAhead()
     {
         Vector3 nextMovement = movementDirection.normalized * remainingFrameDistance;
-        if(
-            Physics.SphereCast(currentFramePosition, halfExtent+_skinWidth, movementDirection.normalized, out RaycastHit hit, remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore)
-            && hit.collider.TryGetComponent(out PhysicsBody body)
-        )
+        if (GetNextBodyInTrajectory(out PhysicsBody body, out RaycastHit hit))
         {
             // Reaction to the collision is handled externally
             OnBodyCollision?.Invoke(body, hit);
@@ -182,6 +170,54 @@ public class BallBody : PhysicsBody
             currentFramePosition += nextMovement;
             remainingFrameDistance = 0f;
         }
+    }
+
+    /// <summary>
+    /// Detects the closest body in the current movementDirection for the remainingFrameDistance.
+    /// Ignores colliders in _collidersToIgnoreThisFrame
+    /// Only detects colliders that have a PhysicsBody attached 
+    /// </summary>
+    /// <param name="body">The detected PhysicsBody</param>
+    /// <param name="hit">The detected RaycastHit</param>
+    /// <returns>true if something was detected, else false</returns>
+    private bool GetNextBodyInTrajectory(out PhysicsBody body, out RaycastHit hit)
+    {
+        int nbHits = Physics.SphereCastNonAlloc(currentFramePosition, halfExtent + _skinWidth, movementDirection.normalized,
+            _collideHits, remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore);
+
+        // Init search variables
+        float minDistance = speed;
+        int nearestIndex = -1;
+        PhysicsBody nearestBody = null;
+        
+        // Search loop
+        for (int i = 0; i < nbHits; i++)
+        {
+            RaycastHit nextHit = _collideHits[i];
+            // Skip if self or ignored
+            if (nextHit.collider == collider || _collidersToIgnoreThisFrame.Contains(nextHit.collider))
+            {
+                continue;
+            }
+            // Find hit with minimal distance AND an attached PhysicsBody
+            if (nextHit.distance < minDistance && nextHit.collider.gameObject.TryGetComponent<PhysicsBody>(out body))
+            {
+                minDistance = nextHit.distance;
+                nearestIndex = i;
+                nearestBody = body;
+            }
+        }
+
+        if (nearestIndex >= 0)
+        {
+            body = nearestBody;
+            hit = _collideHits[nearestIndex];
+            return true;
+        }
+        
+        body = null;
+        hit = new RaycastHit();
+        return false;
     }
 
     /// <summary>

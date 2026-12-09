@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class HitZone : PhysicsBody
 {
+    [Tooltip("The player that owns the HitZone")]
+    public PlayerController player;
+    
     private MeshRenderer _meshRenderer;
 
     protected override void Awake()
@@ -31,11 +34,4 @@ public class HitZone : PhysicsBody
         c.a = 0.3f;
         _meshRenderer.material.color = c; 
     }
-
-    #region TMP
-    public Team GetTeamPlayer()
-    {
-        return gameObject.GetComponentInParent<PlayerController>().playerTeam;
-    }
-    #endregion
 }

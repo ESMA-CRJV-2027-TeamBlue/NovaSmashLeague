@@ -63,5 +63,9 @@ public class DEBUG_BallHiter : MonoBehaviour
             _ballBody.Impact();
             _ballBody.Decay();
         }
+        else if (Input.GetKeyDown(KeyCode.KeypadMultiply))
+        {
+            _ballController.ChangeTeam(_ballController.teamTag==Team.TeamA? Team.TeamB:Team.TeamA);
+        }
     }
 }

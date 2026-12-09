@@ -27,8 +27,8 @@ public class PlayerController : MonoBehaviour
     private Coroutine _releasedJumpBufferingCoroutine;
 
     #region Team
-    [Tooltip("Player's Team.")]
-    public Team playerTeam = Team.Neutral;
+    [Tooltip("The player's team")]
+    public Team teamTag = Team.Neutral;
 
     [Tooltip("Player's Mesh Renderer.")]
     [SerializeField] private MeshRenderer _playerMeshRenderer;
@@ -50,8 +50,8 @@ public class PlayerController : MonoBehaviour
 
     private Material GetTeamMaterial()
     {
-        if (playerTeam == Team.TeamA) return _TeamMaterials[1];
-        else if (playerTeam == Team.TeamB) return _TeamMaterials[2];
+        if (teamTag == Team.TeamA) return _TeamMaterials[1];
+        else if (teamTag == Team.TeamB) return _TeamMaterials[2];
         return _TeamMaterials[0];
     }
 

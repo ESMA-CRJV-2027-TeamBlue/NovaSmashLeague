@@ -34,6 +34,7 @@ public class BaseGameplay : MonoBehaviour
         BallController ballController = ballBody.GetComponent<BallController>();
         HitZone hitZone = hitZoneBody.GetComponent<HitZone>();
         ballController.Hit(hit.normal, 1);
+        ballController.ChangeTeam(hitZone.player.teamTag);
         hitZone.Deactivate();
     }
     
@@ -49,6 +50,7 @@ public class BaseGameplay : MonoBehaviour
         BallController ballController = ballBody.GetComponent<BallController>();
         HitZone hitZone = hitZoneBody.GetComponent<HitZone>();
         ballController.Hit(ballBody.transform.position - hitZoneBody.transform.position, 1);
+        ballController.ChangeTeam(hitZone.player.teamTag);
         hitZone.Deactivate();
     }
     
@@ -129,17 +131,18 @@ public class BaseGameplay : MonoBehaviour
         PlayerController playerController = playerBody.GetComponent<PlayerController>();
         BallController ballController = ballBody.GetComponent<BallController>();
         BallBody ball = ballBody as BallBody;
-        // TODO replace with team comparison
-        bool shouldHitPlayer = false;
+
+        bool shouldHitPlayer = ballController.IsHostileTo(playerController.teamTag);
         if (shouldHitPlayer)
         {
-            ball?.IgnoreBodyThisFrame(playerBody);
+            playerController.GetHitByBall(ballController);
+            ball?.SnapAndStop(hit);
+            ballController.Bunt();
+            ballController.ChangeTeam(playerController.teamTag);
         }
         else
         {
-            ball?.SnapAndStop(hit);
-            ballController.Bunt();
-            playerController.GetHitByBall(ballController);
+            ball?.IgnoreBodyThisFrame(playerBody);
         }
     }
 
@@ -155,17 +158,18 @@ public class BaseGameplay : MonoBehaviour
         PlayerController playerController = playerBody.GetComponent<PlayerController>();
         BallController ballController = ballBody.GetComponent<BallController>();
         BallBody ball = ballBody as BallBody;
-        // TODO replace with team comparison
-        bool shouldHitPlayer = false;
+
+        bool shouldHitPlayer = ballController.IsHostileTo(playerController.teamTag);
         if (shouldHitPlayer)
         {
-            ball?.IgnoreBodyThisFrame(playerBody);
+            playerController.GetHitByBall(ballController);
+            ball?.FullStop();
+            ballController.Bunt();
+            ballController.ChangeTeam(playerController.teamTag);
         }
         else
         {
-            ball?.FullStop();
-            ballController.Bunt();
-            playerController.GetHitByBall(ballController);
+            ball?.IgnoreBodyThisFrame(playerBody);
         }
     }
     

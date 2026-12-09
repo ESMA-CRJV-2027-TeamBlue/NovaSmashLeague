@@ -175,6 +175,10 @@ PrefabInstance:
       propertyPath: pivot
       value: 
       objectReference: {fileID: 941662874}
+    - target: {fileID: 1697244792153486453, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: teamTag
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4799078326683361086, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: isGamepad
       value: 0

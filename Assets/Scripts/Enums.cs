@@ -3,6 +3,7 @@ public enum Team
     Neutral,
     TeamA,
     TeamB,
+    Hostile
 }
 
 public enum SoundGroup
