@@ -96,12 +96,22 @@ public class BallBody : PhysicsBody
         remainingFrameDistance = speed * deltaTime;
         int currentIteration = 0;
         _collidersToIgnoreThisFrame.Clear();
+        // Workaround because of getting stuck in edges
+        Vector3 stuckCheck = currentFramePosition;
         
         // Main movement loop
-        while (remainingFrameDistance > 0f && currentIteration++ < MAX_CAST_ITERATIONS)
+        while (remainingFrameDistance > 0f && ++currentIteration < MAX_CAST_ITERATIONS)
         {
             CheckCollisionAhead();
         }
+
+        // Workaround because of getting stuck in edges
+        if (currentIteration >= MAX_CAST_ITERATIONS && stuckCheck == currentFramePosition)
+        {
+            Debug.LogError("Ball got stuck, forcing movement to provoke overlap next frame");
+            currentFramePosition += movementDirection * halfExtent;
+        }
+        
         rigidbody.position = currentFramePosition;
         
         // Clear ignored bodies
