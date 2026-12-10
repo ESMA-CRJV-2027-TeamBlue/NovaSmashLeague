@@ -57,18 +57,7 @@ public class CameraFollow : MonoBehaviour
     }
 
     /// <summary>
-    /// Calculate the camera rotation x value, from the hight of the character in the arena.
-    /// </summary>
-    /// <returns>Max camera rotation X value (float).</returns>
-    private float ComputeMaxXAngleForHeight()
-    {
-        float percent = _player.position.y / (_cameraParameters.maxPositionYInArena - _cameraParameters.minPositionYInArena);
-        float rotationX = Mathf.Lerp(_cameraParameters.minCameraRotationX, _cameraParameters.maxCameraRotationX, percent);
-        return rotationX;
-    }
-
-    /// <summary>
-    /// Apex Follow that permite to follow the ball when the normal follow get to his limit.
+    /// Apex Follow that permite to follow the ball verticaly.
     /// </summary>
     private void ApexFollow()
     {
@@ -78,7 +67,6 @@ public class CameraFollow : MonoBehaviour
 
         Vector3 ballScreenPosition = _camera.WorldToViewportPoint(_ball.transform.position);
         float rotationX = tmpPivotAngleX;
-        //float limitBallOnViewPortY = Mathf.Lerp(_cameraParameters.minBallPositionToViewportApexFollow, _cameraParameters.maxBallPositionToViewportApexFollow, _ballBody.currentSpeedIndex / 10f);
 
         if (ballScreenPosition.y > _cameraParameters.maxBallPositionToViewportApexFollow)
         {
@@ -93,6 +81,12 @@ public class CameraFollow : MonoBehaviour
         _pivotOffset.transform.localEulerAngles = new Vector3(Mathf.Clamp(rotationX, _cameraParameters.minCameraRotationXApexFollow, _cameraParameters.maxCameraRotationX), _pivotOffset.transform.localEulerAngles.y, _pivotOffset.transform.localEulerAngles.z);       
     }
 
+    /// <summary>
+    /// Compute the next ball rotation X off the camera.
+    /// </summary>
+    /// <param name="limitBallOnViewPortY">Limit on the viewport concern by the compute.</param>
+    /// <param name="ballScreenPosition">Ball position on the viewport.</param>
+    /// <returns>Return next rotation X off the camera.</returns>
     private float ComputeRotationX(float limitBallOnViewPortY, Vector3 ballScreenPosition)
     {
         float tmpCameraLocalRotationX = _camera.transform.localRotation.x;
