@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c1c9bd44771f1840b47bb3b69d679cd, type: 3}
   m_Name: SO_CameraParametersWhiteRoom
   m_EditorClassIdentifier: Assembly-CSharp::SO_CameraParameters
-  dampingRotationFollow: 10
+  dampingRotationFollow: 1
   maxPositionYInArena: 31
   minPositionYInArena: 1.5
   maxCameraRotationX: 45

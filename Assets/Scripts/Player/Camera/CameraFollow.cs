@@ -5,7 +5,7 @@ public class CameraFollow : MonoBehaviour
     #region Components
     [Header("Components needed :")]
     [Tooltip("Ball gameObject.")]
-    public GameObject _ball;
+    private GameObject _ball;
     private BallBody _ballBody;
     [Tooltip("Player gameObject's transform.")]
     public Transform _player;
@@ -24,7 +24,7 @@ public class CameraFollow : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _ballBody = _ball.GetComponent<BallBody>();
+        _ballBody = GameObject.FindWithTag("Ball").GetComponent<BallBody>();
         _camera = gameObject.GetComponent<Camera>();
     }
 

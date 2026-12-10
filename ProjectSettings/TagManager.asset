@@ -4,11 +4,9 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Player 1
-  - Player 2
-  - Player 3
-  - Player 4
   - Debug
+  - Ball
+  - PlayerParent
   layers:
   - Default
   - TransparentFX
@@ -21,10 +19,6 @@ TagManager:
   - Player
   - EffectZone
   - IsInFrontOfUI
-  - 
-  - 
-  - 
-  - 
   - 
   - 
   - 
