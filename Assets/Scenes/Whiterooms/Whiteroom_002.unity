@@ -1610,6 +1610,10 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 911218095}
+    - target: {fileID: 3306954045518805990, guid: ab01f271f1f2c334b9bf9fff2e2d87f9, type: 3}
+      propertyPath: gapAngleLimitDEBUG
+      value: 0.01
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

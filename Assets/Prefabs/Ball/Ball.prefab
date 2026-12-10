@@ -335,6 +335,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f445c558e908c34f878ba16733f44a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallController
+  ballPossessedTeam: 0
+  _materials:
+  - {fileID: 2100000, guid: 8e6ad91e2d8dbbb40b0bce0f90fc7d55, type: 2}
+  - {fileID: 2100000, guid: 897f152ca90d23a459a6e721ca08690a, type: 2}
+  - {fileID: 2100000, guid: d1dec36cf4e93d74e9d2384a6d94a342, type: 2}
+  _ballMeshRenderer: {fileID: 7425986862747291648}
 --- !u!114 &8509717812035876471
 MonoBehaviour:
   m_ObjectHideFlags: 0
