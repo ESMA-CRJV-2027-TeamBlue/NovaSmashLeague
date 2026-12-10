@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "Character", menuName = "ScriptableObjects/CameraParameters", order = 0)]
 public class SO_CameraParameters : ScriptableObject
@@ -8,18 +7,6 @@ public class SO_CameraParameters : ScriptableObject
     [Header("Global Parameters :")]
     [Tooltip("Damping force of the camera follow In Y rotation.")]
     public float dampingRotationFollow;
-    #endregion
-
-    #region Offset Y
-    [Header("Offset Position on Y, parameters :")]
-    [Tooltip("Maximum hight on offset position on Y axis of the camera.")]
-    public float maxCameraHeight;
-    [Tooltip("Minimum hight on offset position on Y axis of the camera.")]
-    public float minCameraHeight;
-    [Tooltip("")]
-    public float topLimitToOffset;
-    [Tooltip("")]
-    public float bottomLimitToOffset;
     #endregion
 
     #region RotationX
@@ -41,7 +28,9 @@ public class SO_CameraParameters : ScriptableObject
     [Tooltip("Minimal Y position of the camera on the Apex Follow.")]
     public float minCameraPositionYApexFollow;
     [Tooltip("Limit of the ball position on viewport to orient the Apex follow. (in percent)")]
-    public float BallPositionToViewportApexFollow;
+    public float minBallPositionToViewportApexFollow;
+    [Tooltip("Limit of the ball position on viewport to orient the Apex follow. (in percent)")]
+    public float maxBallPositionToViewportApexFollow;
     [Tooltip("Damping force of the camera follow in Apex Follow.")]
     public float dampingApexFollow;
     #endregion

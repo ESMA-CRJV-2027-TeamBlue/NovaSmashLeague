@@ -22,7 +22,7 @@ public class BallBody : PhysicsBody
     [SerializeField] private float _skinWidth = 0.01f;
     
     private SO_BallSpeedLevel _currentSpeedLevel;
-    private int _currentSpeedIndex;
+    [HideInInspector] public int currentSpeedIndex;
     
     private Coroutine _impactCoroutine;
     private Coroutine _decayCoroutine;
@@ -247,12 +247,12 @@ public class BallBody : PhysicsBody
     /// <param name="delta">How much to add or subtract from the current speed level index</param>
     public void ChangeSpeedLevel(int delta)
     {
-        _currentSpeedIndex = Math.Clamp(_currentSpeedIndex + delta, 0, ballPreset.speedLevels.Count - 1);
-        _currentSpeedLevel = ballPreset.speedLevels[_currentSpeedIndex];
+        currentSpeedIndex = Math.Clamp(currentSpeedIndex + delta, 0, ballPreset.speedLevels.Count - 1);
+        _currentSpeedLevel = ballPreset.speedLevels[currentSpeedIndex];
         speed = ballPreset.baseSpeed * _currentSpeedLevel.cruiseSpeed;
         damage =  ballPreset.baseDamage * _currentSpeedLevel.cruiseDamage;
         
-        OnSpeedLevelChanged?.Invoke(_currentSpeedIndex, ballPreset.speedLevels.Count);
+        OnSpeedLevelChanged?.Invoke(currentSpeedIndex, ballPreset.speedLevels.Count);
     }
 
     /// <summary>
