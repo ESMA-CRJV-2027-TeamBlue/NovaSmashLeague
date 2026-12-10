@@ -29,6 +29,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7500294827813143690}
   - {fileID: 6462055385088812341}
   - {fileID: 7239715373119559430}
   m_Father: {fileID: 6060319821528240545}
@@ -297,6 +298,52 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!1 &6131581336945171092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7500294827813143690}
+  - component: {fileID: 3565079934129521998}
+  m_Layer: 0
+  m_Name: DEBUG_PlayerSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7500294827813143690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6131581336945171092}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4402784326479642018}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3565079934129521998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6131581336945171092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81ea0d2861d6f7b4684e345ff00c9e9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DEBUG_PlayerSound
+  hitSound: {fileID: 8300000, guid: ffceea2cc65d3fa4c9fcd45918f02cb2, type: 3}
+  deathSound: {fileID: 8300000, guid: 2b46f5aa2af8c6c41933f7ff5ce49669, type: 3}
 --- !u!1 &8167055773615567458
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,18 +569,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff13d9923f8802f47b4ccad3705b151b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  cameraFollow: {fileID: 0}
   playerBody: {fileID: 0}
   pivot: {fileID: 0}
   attacks:
   - {fileID: 4852896991554919510}
   bufferTime: 0.1
   respawnPosition: {x: 0, y: 0, z: 0}
-  teamTag: 0
+  teamTag: 1
+  controlState: 0
   _playerMeshRenderer: {fileID: 4380516242648028323}
   _TeamMaterials:
   - {fileID: 2100000, guid: 8e6ad91e2d8dbbb40b0bce0f90fc7d55, type: 2}
   - {fileID: 2100000, guid: 897f152ca90d23a459a6e721ca08690a, type: 2}
   - {fileID: 2100000, guid: d1dec36cf4e93d74e9d2384a6d94a342, type: 2}
+  OnHit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3565079934129521998}
+        m_TargetAssemblyTypeName: DEBUG_PlayerSound, Assembly-CSharp
+        m_MethodName: PlayHitSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3565079934129521998}
+        m_TargetAssemblyTypeName: DEBUG_PlayerSound, Assembly-CSharp
+        m_MethodName: PlayDeathSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2036560003459167760}
+        m_TargetAssemblyTypeName: UnityEngine.VFX.VisualEffect, UnityEngine
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4799078326683361086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,24 +664,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 354735024aa664241bd7cbd24e104f8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  maxLife: 100
-  currentLife: 0
-  isAlive: 0
-  OnDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2036560003459167760}
-        m_TargetAssemblyTypeName: UnityEngine.VFX.VisualEffect, UnityEngine
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  maxHealth: 1
+  currentHealth: 0
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []

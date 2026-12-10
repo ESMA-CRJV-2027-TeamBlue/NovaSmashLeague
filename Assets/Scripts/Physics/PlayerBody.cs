@@ -10,8 +10,6 @@ public class PlayerBody : PhysicsBody
     private Vector3 _currentFrameMovementRemaining;
     // Array to avoid creating new objects every frame
     private Collider[] _overlapCapsuleHits = new Collider[10];
-    // How many objects we collided with last cast
-    private int _nbCaspuleHits;
     
     // Indications of how the body should react
     [Header("Behaviour")]
@@ -46,10 +44,11 @@ public class PlayerBody : PhysicsBody
     [SerializeField] private float _skinWidth = 0.01f;
     [Tooltip("Length of the raycast to know we are touching ground")]
     [SerializeField] private float _groundCheckLength = 0.1f;
-
     
-    // Events
+    [Header("Events")]
+    [Tooltip("Fired when the body did a normal jump")]
     public UnityEvent OnJumped;
+    [Tooltip("Fired when the body did an extra jump")]
     public UnityEvent OnExtraJumped;
 
     protected override void Start()
@@ -222,6 +221,9 @@ public class PlayerBody : PhysicsBody
         _currentVerticalSpeed = 0f;
         _currentGroundVelocity = Vector2.zero;
         _currentFrameMovementRemaining = Vector3.zero;
+        shouldJump = false;
+        shouldExtraJump = false;
+        shouldFloat = false;
     }
 
     /// <summary>

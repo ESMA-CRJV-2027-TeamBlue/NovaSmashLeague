@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(PlayerBody))]
@@ -8,8 +9,10 @@ using UnityEngine;
 [RequireComponent(typeof(HealthComponent))]
 public class PlayerController : MonoBehaviour
 {
-    [HideInInspector]
-    public PlayerBody playerBody;
+    [Header("Dependencies")]
+    [Tooltip("The script with the camera follow")]
+    public CameraFollow cameraFollow;
+    [HideInInspector] public PlayerBody playerBody;
     private PlayerInput _playerInput;
     private HealthComponent _healthComponent;
 
@@ -26,17 +29,25 @@ public class PlayerController : MonoBehaviour
     private Coroutine _pressedJumpBufferingCoroutine;
     private Coroutine _releasedJumpBufferingCoroutine;
 
-    #region Team
+    [Header("Gameplay state")]
     [Tooltip("The player's team")]
     public Team teamTag = Team.Neutral;
 
+    [Tooltip("What set of actions is permitted to the player")]
+    public ControlState controlState;
+    
     [Tooltip("Player's Mesh Renderer.")]
     [SerializeField] private MeshRenderer _playerMeshRenderer;
     
     [Tooltip("Material's Team List.")]
     [SerializeField] private List<Material> _TeamMaterials ;
 
-    #endregion
+    [Header("Gameplay events")]
+    [Tooltip("Fired when the player is hit by a ball but does not die")]
+    public UnityEvent OnHit;
+    [Tooltip("Fired when the player dies after a hit")]
+    public UnityEvent OnDeath;
+
     private void Awake()
     {
         // Init internal references 
@@ -70,9 +81,6 @@ public class PlayerController : MonoBehaviour
         // Body collisions and overlap
         playerBody.OnBodyCollision.AddListener(OnPlayerBodyCollision);
         playerBody.OnBodyOverlap.AddListener(OnPlayerBodyOverlap);
-        
-        // Health component events
-        _healthComponent.OnDeath.AddListener(OnPlayerDeath);
     }
 
     private void OnDisable()
@@ -91,16 +99,26 @@ public class PlayerController : MonoBehaviour
         // Body collisions and overlap
         playerBody.OnBodyCollision.RemoveListener(OnPlayerBodyCollision);
         playerBody.OnBodyOverlap.RemoveListener(OnPlayerBodyOverlap);
-        
-        // Health component events
-        _healthComponent.OnDeath.RemoveListener(OnPlayerDeath);
+    }
+
+    private void Start()
+    {
+        controlState = ControlState.Play;
     }
 
     private void Update()
     {
-        // Continuously updates the movement inputs
-        Vector3 groundDirection3D = pivot.right * _playerInput.rawDirection.x + pivot.forward * _playerInput.rawDirection.y;
-        playerBody.worldGroundDirection = new Vector2(groundDirection3D.x, groundDirection3D.z).normalized;
+        switch (controlState)
+        {
+            case ControlState.Play:
+                // Continuously updates the movement inputs
+                Vector3 groundDirection3D = pivot.right * _playerInput.rawDirection.x + pivot.forward * _playerInput.rawDirection.y;
+                playerBody.worldGroundDirection = new Vector2(groundDirection3D.x, groundDirection3D.z).normalized;
+                break;
+            case ControlState.Aim:
+                // TODO send aim direction
+                break;
+        }
     }
 
     /// <summary>
@@ -129,6 +147,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnPressedJump()
     {
+        // Only react when player is free
+        if (controlState != ControlState.Play) return;
+        
         playerBody.shouldJump = true;
         playerBody.shouldExtraJump = true;
         playerBody.shouldFloat = true;
@@ -173,6 +194,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnReleasedJump()
     {
+        // Only react when player is free
+        if (controlState != ControlState.Play) return;
+        
         playerBody.shouldJump = false;
         playerBody.shouldExtraJump = false;
         playerBody.shouldFloat = false;
@@ -183,22 +207,69 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnPressedAttack1()
     {
-        if(attacks.Count > 0)
-            attacks[0].TryAttack();
-    }
-
-    /// <summary>
-    /// Reacts to player's death
-    /// Instantly respawn
-    /// TODO: play death animation and disable controls
-    /// </summary>
-    private void OnPlayerDeath()
-    {
-        playerBody.HardReset(respawnPosition);
+        switch (controlState)
+        {
+            case ControlState.Play:
+                if(attacks.Count > 0)
+                    attacks[0].TryAttack();
+                break;
+            case ControlState.Aim:
+                // TODO send attack early
+                break;
+        }
     }
 
     public void GetHitByBall(BallController ballController)
     {
-        _healthComponent.TakeDamage(ballController.ballBody.damage);
+        // TODO use ballController.ballBody.damage
+        _healthComponent.TakeDamage(1);
+        if (_healthComponent.isAlive)
+        {
+            OnHit?.Invoke();
+        }
+        else
+        {
+            Die();
+        }
     }
+
+    public void Die()
+    {
+        controlState = ControlState.None;
+        playerBody.disablePhysics = true;
+        cameraFollow.shouldAimTarget = false;
+        StartCoroutine(DeathCoroutine());
+        OnDeath?.Invoke();
+    }
+    
+    public void Respawn()
+    {
+        playerBody.HardReset(respawnPosition);
+        controlState = ControlState.Play;
+        playerBody.disablePhysics = false;
+        cameraFollow.shouldAimTarget = true;
+        _healthComponent.FullHeal();
+    }
+
+    /// <summary>
+    /// Temporary feedback
+    /// </summary>
+    /// <returns>A Coroutine</returns>
+    public IEnumerator DeathCoroutine()
+    {
+        _playerMeshRenderer.enabled = false;
+        yield return new WaitForSeconds(3);
+        _playerMeshRenderer.enabled = true;
+        Respawn();
+    }
+}
+
+/// <summary>
+/// Used to determine how to react to inputs
+/// </summary>
+public enum ControlState
+{
+    None, // No inputs will be reacted to
+    Play, // Player can move, jump, attack
+    Aim // Player can change its aim and shoot early
 }
