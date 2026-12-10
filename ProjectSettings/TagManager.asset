@@ -20,6 +20,10 @@ TagManager:
   - Wall
   - Player
   - EffectZone
+  - IsInFrontOfUI
+  - 
+  - 
+  - 
   - 
   - 
   - 
