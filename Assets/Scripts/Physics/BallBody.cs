@@ -64,7 +64,7 @@ public class BallBody : PhysicsBody
     protected override void Start()
     {
         base.Start();
-        ChangeSpeedLevel(0);
+        SetSpeedLevel(0);
     }
 
     /// <summary>
@@ -124,7 +124,7 @@ public class BallBody : PhysicsBody
     /// <param name="position">Where to teleport the ball</param>
     public override void HardReset(Vector3 position)
     {
-        ChangeSpeedLevel(-99);
+        SetSpeedLevel(0);
         ChangeDirection(Vector3.zero);
         rigidbody.position = position;
         currentFramePosition = position;
