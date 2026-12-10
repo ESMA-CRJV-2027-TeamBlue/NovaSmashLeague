@@ -30,17 +30,19 @@ public class BallBody : PhysicsBody
     [Tooltip("The current velocity applied to the ball in world coordinates (a Vector3 in unit/second")]
     public Vector3 velocity => movementDirection * speed;
 
+    #region Internal physics behaviour
+    
     private float halfExtent;
     private Vector3 currentFramePosition;
     private float remainingFrameDistance;
-    private List<CollisionBody> _collisionBodiesToIgnoreThisFrame = new List<CollisionBody>();
+    private Vector3 depenetrationMovement;
+    private List<Collider> _collidersToIgnoreThisFrame = new List<Collider>();
     private Collider[] _overlapBodies = new Collider[10];
+    private RaycastHit[] _collideHits = new RaycastHit[10];
+    
+    #endregion
 
     [Header("Events / feedbacks")]
-    [Tooltip("Emitted when the ball collides with something. Gives the CollisionBody we collided with, and the RaycastHit of the collision.")]
-    public UnityEvent<CollisionBody, RaycastHit> OnBodyCollision;
-    [Tooltip("Emitted when the ball overlaps with something at start of a physics step. Gives the CollisionBody we collided with.")]
-    public UnityEvent<CollisionBody> OnBodyOverlap;
     [Tooltip("Emitted when the ball changes its speed level. Gives the current speed level and the maximum (starts at 0).")]
     public UnityEvent<int, int> OnSpeedLevelChanged;
     [Tooltip("Emitted when the ball start its impact phase")]
@@ -62,7 +64,7 @@ public class BallBody : PhysicsBody
     protected override void Start()
     {
         base.Start();
-        ChangeSpeedLevel(0);
+        SetSpeedLevel(0);
     }
 
     /// <summary>
@@ -75,35 +77,27 @@ public class BallBody : PhysicsBody
         
         currentFramePosition = rigidbody.position;
         
-        // TODO : overlap event
+        // Initial overlaps detection
         var overlapCount = Physics.OverlapSphereNonAlloc(currentFramePosition, halfExtent, _overlapBodies, collideWithLayer);
-        Vector3 depenetrationMovement = Vector3.zero;
+        depenetrationMovement = Vector3.zero;
         for(int i=0; i<overlapCount; i++)
         {
             Collider otherCollider = _overlapBodies[i];
             if (otherCollider == collider) continue;
-            if (otherCollider.TryGetComponent<CollisionBody>(out CollisionBody collisionBody))
+            if (otherCollider.TryGetComponent(out PhysicsBody collisionBody))
             {
-                if (collisionBody.bodyType == BodyType.Wall)
-                {
-                    if (Physics.ComputePenetration(collider, currentFramePosition, Quaternion.identity, otherCollider,
-                            collisionBody.transform.position, collisionBody.transform.rotation,
-                            out var depenetrationDirection, out var depenetrationDistance))
-                    {
-                        depenetrationMovement += depenetrationDirection * (depenetrationDistance+_skinWidth);
-                    }
-                }
-                else
-                {
-                    OnBodyOverlap?.Invoke(collisionBody);
-                }
+                OnBodyOverlap?.Invoke(collisionBody);
             }
         }
-
+        // Apply depenetration when needed
         currentFramePosition += depenetrationMovement;
+        
+        // Init data for this frame
         remainingFrameDistance = speed * deltaTime;
         int currentIteration = 0;
-        _collisionBodiesToIgnoreThisFrame.Clear();
+        _collidersToIgnoreThisFrame.Clear();
+        
+        // Main movement loop
         while (remainingFrameDistance > 0f && currentIteration++ < MAX_CAST_ITERATIONS)
         {
             CheckCollisionAhead();
@@ -111,12 +105,16 @@ public class BallBody : PhysicsBody
         rigidbody.position = currentFramePosition;
         
         // Clear ignored bodies
-        foreach (var body in _collisionBodiesToIgnoreThisFrame)
+        _collidersToIgnoreThisFrame.Clear();
+    }
+
+    public void Depenetrate(PhysicsBody collisionBody, Collider otherCollider)
+    {
+        if (Physics.ComputePenetration(collider, currentFramePosition, Quaternion.identity, otherCollider,
+                collisionBody.transform.position, collisionBody.transform.rotation,
+                out var depenetrationDirection, out var depenetrationDistance))
         {
-            if (body.TryGetComponent(out Collider otherCollider))
-            {
-                otherCollider.attachedRigidbody.detectCollisions = true;
-            }
+            depenetrationMovement += depenetrationDirection * (depenetrationDistance+_skinWidth);
         }
     }
 
@@ -126,7 +124,7 @@ public class BallBody : PhysicsBody
     /// <param name="position">Where to teleport the ball</param>
     public override void HardReset(Vector3 position)
     {
-        ChangeSpeedLevel(-99);
+        SetSpeedLevel(0);
         ChangeDirection(Vector3.zero);
         rigidbody.position = position;
         currentFramePosition = position;
@@ -148,27 +146,20 @@ public class BallBody : PhysicsBody
     /// Specifies a body to ignore during the remainder of the frame movement
     /// Useful to ignore players or pass-through objects
     /// </summary>
-    /// <param name="body">The CollisionBody to ignore</param>
-    public void IgnoreBodyThisFrame(CollisionBody body)
+    /// <param name="body">The PhysicsBody to ignore</param>
+    public void IgnoreBodyThisFrame(PhysicsBody body)
     {
-        if (body.TryGetComponent(out Collider otherCollider))
-        {
-            otherCollider.attachedRigidbody.detectCollisions = false;
-        }
-        _collisionBodiesToIgnoreThisFrame.Add(body);
+        _collidersToIgnoreThisFrame.Add(body.collider);
     }
 
     /// <summary>
     /// Tries to move in the current direction from the current position
-    /// Reacts to any CollisionBody found along the way by firing OnBodyCollisionEvent
+    /// Reacts to any PhysicsBody found along the way by firing OnBodyCollisionEvent
     /// </summary>
     public void CheckCollisionAhead()
     {
         Vector3 nextMovement = movementDirection.normalized * remainingFrameDistance;
-        if(
-            Physics.SphereCast(currentFramePosition, halfExtent+_skinWidth, movementDirection.normalized, out RaycastHit hit, remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore)
-            && hit.collider.TryGetComponent(out CollisionBody body)
-        )
+        if (GetNextBodyInTrajectory(out PhysicsBody body, out RaycastHit hit))
         {
             // Reaction to the collision is handled externally
             OnBodyCollision?.Invoke(body, hit);
@@ -179,6 +170,54 @@ public class BallBody : PhysicsBody
             currentFramePosition += nextMovement;
             remainingFrameDistance = 0f;
         }
+    }
+
+    /// <summary>
+    /// Detects the closest body in the current movementDirection for the remainingFrameDistance.
+    /// Ignores colliders in _collidersToIgnoreThisFrame
+    /// Only detects colliders that have a PhysicsBody attached 
+    /// </summary>
+    /// <param name="body">The detected PhysicsBody</param>
+    /// <param name="hit">The detected RaycastHit</param>
+    /// <returns>true if something was detected, else false</returns>
+    private bool GetNextBodyInTrajectory(out PhysicsBody body, out RaycastHit hit)
+    {
+        int nbHits = Physics.SphereCastNonAlloc(currentFramePosition, halfExtent + _skinWidth, movementDirection.normalized,
+            _collideHits, remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore);
+
+        // Init search variables
+        float minDistance = speed;
+        int nearestIndex = -1;
+        PhysicsBody nearestBody = null;
+        
+        // Search loop
+        for (int i = 0; i < nbHits; i++)
+        {
+            RaycastHit nextHit = _collideHits[i];
+            // Skip if self or ignored
+            if (nextHit.collider == collider || _collidersToIgnoreThisFrame.Contains(nextHit.collider))
+            {
+                continue;
+            }
+            // Find hit with minimal distance AND an attached PhysicsBody
+            if (nextHit.distance < minDistance && nextHit.collider.gameObject.TryGetComponent<PhysicsBody>(out body))
+            {
+                minDistance = nextHit.distance;
+                nearestIndex = i;
+                nearestBody = body;
+            }
+        }
+
+        if (nearestIndex >= 0)
+        {
+            body = nearestBody;
+            hit = _collideHits[nearestIndex];
+            return true;
+        }
+        
+        body = null;
+        hit = new RaycastHit();
+        return false;
     }
 
     /// <summary>
@@ -201,7 +240,7 @@ public class BallBody : PhysicsBody
         {
             Collider otherCollider = _overlapBodies[i];
             if (otherCollider == collider) continue;
-            if (otherCollider.TryGetComponent(out CollisionBody collisionBody))
+            if (otherCollider.TryGetComponent(out PhysicsBody collisionBody))
             {
                 if (collisionBody.bodyType == BodyType.Wall)
                 {
@@ -234,20 +273,47 @@ public class BallBody : PhysicsBody
     /// <param name="hit">The RaycastHit to snap at</param>
     public void SnapAndStop(RaycastHit hit)
     {
-        Vector3 normal = PhysicsSystem.CleanVector3(hit.normal).normalized;
-        currentFramePosition = hit.point + (normal * halfExtent);
+        currentFramePosition += movementDirection.normalized * hit.distance;
+        remainingFrameDistance = 0;
+    }
+    
+    /// <summary>
+    /// Snaps the ball to a world posiiton for the remaining of the frame
+    /// End the movement but does not change the speed
+    /// </summary>
+    /// <param name="position">The position to snap at</param>
+    public void SnapAndStop(Vector3 position)
+    {
+        currentFramePosition = position;
         remainingFrameDistance = 0;
     }
 
     /// <summary>
-    /// Change the speed level index
-    /// Cannot go outside the range of available speedLevels
-    /// If called for a hit, should be paired with <see cref="Impact"/> and <see cref="Decay"/>
+    /// Completely stops the ball in place for the remaining of the physics frame
+    /// </summary>
+    public void FullStop()
+    {
+        remainingFrameDistance = 0f;
+    }
+
+    /// <summary>
+    /// Changes the speed level index with a delta
     /// </summary>
     /// <param name="delta">How much to add or subtract from the current speed level index</param>
     public void ChangeSpeedLevel(int delta)
     {
-        currentSpeedIndex = Math.Clamp(currentSpeedIndex + delta, 0, ballPreset.speedLevels.Count - 1);
+        SetSpeedLevel(currentSpeedIndex + delta);
+    }
+
+    /// <summary>
+    /// Sets the speed level index
+    /// Cannot go outside the range of available speedLevels
+    /// If called for a hit, should be paired with <see cref="Impact"/> and <see cref="Decay"/>
+    /// </summary>
+    /// <param name="speedLevel">The target speed level index</param>
+    public void SetSpeedLevel(int speedLevel)
+    {
+        currentSpeedIndex = Math.Clamp(speedLevel, 0, ballPreset.speedLevels.Count - 1);
         _currentSpeedLevel = ballPreset.speedLevels[currentSpeedIndex];
         speed = ballPreset.baseSpeed * _currentSpeedLevel.cruiseSpeed;
         damage =  ballPreset.baseDamage * _currentSpeedLevel.cruiseDamage;
@@ -340,7 +406,7 @@ public class BallBody : PhysicsBody
             Vector3 nextMovement = copy_movementDirection.normalized * copy_remainingFrameDistance;
             if(Physics.SphereCast(copy_currentFramePosition, halfExtent+_skinWidth, copy_movementDirection.normalized, out RaycastHit hit, copy_remainingFrameDistance, collideWithLayer, QueryTriggerInteraction.Ignore))
             {
-                if(hit.collider.TryGetComponent(out CollisionBody body))
+                if(hit.collider.TryGetComponent(out PhysicsBody body))
                 {
                     // Copy of Bounce
                     Vector3 normal = PhysicsSystem.CleanVector3(hit.normal).normalized;
@@ -362,7 +428,7 @@ public class BallBody : PhysicsBody
                     {
                         Collider otherCollider = _overlapBodies[i];
                         if (otherCollider == collider) continue;
-                        if (otherCollider.TryGetComponent(out CollisionBody collisionBody))
+                        if (otherCollider.TryGetComponent(out PhysicsBody collisionBody))
                         {
                             if (collisionBody.bodyType == BodyType.Wall)
                             {

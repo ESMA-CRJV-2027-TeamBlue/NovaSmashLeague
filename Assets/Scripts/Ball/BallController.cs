@@ -1,73 +1,81 @@
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(BallBody))]
 public class BallController : MonoBehaviour
 {
-    private BallBody ballBody;
+    [HideInInspector]
+    public BallBody ballBody;
+    
+    #region Team
+    [Tooltip("The current team of the ball")]
+    public Team teamTag = Team.Neutral;
 
-    [Tooltip("Ball possessed By Team.")]
-    public Team ballPossessedTeam = Team.Neutral;
-
-    #region Temporary
     [Tooltip("Materials Team List.")]
     [SerializeField] private List<Material> _materials;
 
     [Tooltip("Meshe's Mesh Renderer.")]
     [SerializeField] private MeshRenderer _ballMeshRenderer; 
     #endregion
-
+    
     private void Awake()
     {
         ballBody = GetComponent<BallBody>();
     }
-
+    
     private void OnEnable()
     {
         ballBody.OnBodyCollision.AddListener(OnBallBodyCollision);
         ballBody.OnBodyOverlap.AddListener(OnBallBodyOverlap);
     }
-    
-    private void OnBallBodyCollision(CollisionBody collisionBody, RaycastHit hit)
+
+    private void OnDisable()
     {
-        switch (collisionBody.bodyType)
-        {
-            case BodyType.Wall:
-                ballBody.Bounce(hit);
-                break;
-            case BodyType.Player:
-                ballBody.IgnoreBodyThisFrame(collisionBody);
-                break;
-            case BodyType.HitZone:
-                HitBall(hit.normal, 1);
-                break;
-        }
+        ballBody.OnBodyCollision.RemoveListener(OnBallBodyCollision);
+        ballBody.OnBodyOverlap.RemoveListener(OnBallBodyOverlap);
     }
 
-    private void OnBallBodyOverlap(CollisionBody collisionBody)
+    /// <summary>
+    /// Calls the collision system to handle a collision with another body
+    /// </summary>
+    /// <param name="collisionBody">The body we collided with</param>
+    /// <param name="hit">The RaycastHit created from the collision</param>
+    private void OnBallBodyCollision(PhysicsBody collisionBody, RaycastHit hit)
     {
-        switch (collisionBody.bodyType)
-        {
-            case BodyType.Wall:
-                Debug.Log("Should not happen");
-                break;
-            case BodyType.Player:
-                ballBody.IgnoreBodyThisFrame(collisionBody);
-                break;
-            case BodyType.HitZone:
-                HitBall(ballBody.transform.position - collisionBody.transform.position, 1);
-                // TODO have each body react with their own code
-                collisionBody.GetComponent<HitZone>().Deactivate();
-                break;
-        }
+        CollisionSystem.Instance.ResolveCollision(ballBody, collisionBody, hit);
+    }
+
+    /// <summary>
+    /// Calls the collision system to handle an overlap with another body
+    /// </summary>
+    /// <param name="collisionBody">The body we overlapped with</param>
+    private void OnBallBodyOverlap(PhysicsBody collisionBody)
+    {
+        CollisionSystem.Instance.ResolveOverlap(ballBody, collisionBody);
     }
     
-    public void HitBall(Vector3 hitDirection, int deltaSpeedLevel = 0)//, Team playerTeam)
+    /// <summary>
+    /// Hit the ball towards a direction, changing its speed
+    /// </summary>
+    /// <param name="hitDirection">The world direction to hit the ball towards</param>
+    /// <param name="deltaSpeedLevel">The speed to add to current speed</param>
+    public void Hit(Vector3 hitDirection, int deltaSpeedLevel = 0)
     {
         ballBody.ChangeDirection(hitDirection);
         ballBody.ChangeSpeedLevel(deltaSpeedLevel);
         ballBody.Impact();
-        //if (playerTeam != ballPossessedTeam) ChangeTeam(playerTeam);
+        ballBody.Decay();
+    }
+
+    /// <summary>
+    /// Bunts the ball in place, making it go to the slowest speed level upwards without impact
+    /// </summary>
+    public void Bunt()
+    {
+        ballBody.ChangeDirection(Vector3.up);
+        ballBody.SetSpeedLevel(1);
+        ballBody.Decay();
     }
 
     /// <summary>
@@ -76,8 +84,21 @@ public class BallController : MonoBehaviour
     /// <param name="newTeam"></param>
     public void ChangeTeam(Team newTeam)
     {
-        ballPossessedTeam = newTeam;
+        teamTag = newTeam;
         _ballMeshRenderer.material = GetTeamMaterial(); // TMP
+    }
+
+    /// <summary>
+    /// Decides wether the ball is hostile to one team or no.
+    /// When the ball is in Neutral, it is hostile to none.
+    /// When the ball is in Hostile, it is hostile to all.
+    /// Else, it is hostile to every other team.
+    /// </summary>
+    /// <param name="otherTeam">The team we want to know if the ball is hostile with</param>
+    /// <returns>true if hostile, else false</returns>
+    public bool IsHostileTo(Team otherTeam)
+    {
+        return teamTag==Team.Hostile || teamTag!= Team.Neutral && teamTag!=otherTeam;
     }
 
     #region TMP
@@ -87,8 +108,8 @@ public class BallController : MonoBehaviour
     /// <returns> New team material to apply.</returns>
     private Material GetTeamMaterial()
     {
-        if (ballPossessedTeam == Team.TeamA) return _materials[1];
-        else if (ballPossessedTeam == Team.TeamB) return _materials[2];
+        if (teamTag == Team.TeamA) return _materials[1];
+        else if (teamTag == Team.TeamB) return _materials[2];
         return _materials[0];
     }
     #endregion

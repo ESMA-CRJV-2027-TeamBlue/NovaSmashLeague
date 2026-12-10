@@ -1,16 +1,24 @@
-using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
-[RequireComponent(typeof(CollisionBody))]
 public abstract class PhysicsBody : MonoBehaviour
 {
     protected Rigidbody rigidbody;
-    protected Collider collider;
+    [HideInInspector]
+    public Collider collider;
     
     [Tooltip("Use in case we don't want to simulate this body without disabling it")]
     public bool disablePhysics = false;
+    [Tooltip("This will determine what rules should apply in case of a collision or overlap with another PhysicsBody")]
+    public BodyType bodyType;
+
+    [Header("Events")]
+    [Tooltip("Emitted when the ball collides with something. Gives the CollisionBody we collided with, and the RaycastHit of the collision.")]
+    public UnityEvent<PhysicsBody, RaycastHit> OnBodyCollision;
+    [Tooltip("Emitted when the ball overlaps with something at start of a physics step. Gives the CollisionBody we collided with.")]
+    public UnityEvent<PhysicsBody> OnBodyOverlap;
     
     // Hard limit to prevent too much loops while raycasting the trajectory
     protected const int MAX_CAST_ITERATIONS = 100;
@@ -67,4 +75,12 @@ public abstract class PhysicsBody : MonoBehaviour
     {
         
     }
+}
+
+public enum BodyType
+{
+    Wall,
+    Player,
+    Ball,
+    HitZone
 }
