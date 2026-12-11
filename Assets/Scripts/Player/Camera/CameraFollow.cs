@@ -17,6 +17,8 @@ public class CameraFollow : MonoBehaviour
     #endregion
 
     #region Parameters
+    [Tooltip("Is the camera actively aiming at the target")]
+    public bool shouldAimTarget;
     [Tooltip("ScriptableObject CameraParameters.")]
     [SerializeField] private SO_CameraParameters _cameraParameters;
     #endregion
@@ -26,13 +28,17 @@ public class CameraFollow : MonoBehaviour
     {
         _ballBody = GameObject.FindWithTag("Ball").GetComponent<BallBody>();
         _camera = gameObject.GetComponent<Camera>();
+        shouldAimTarget = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        ApexFollow();
-        RotationY();
+    	if(shouldAimTarget)
+    	{
+        	ApexFollow();
+        	RotationY();
+        }
         PivotFollow();
     }
 
