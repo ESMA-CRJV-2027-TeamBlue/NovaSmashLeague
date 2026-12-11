@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SO_PlayerMovementMetrics", menuName = "Scriptable Objects/SO_PlayerMovementMetrics")]
+[CreateAssetMenu(fileName = "SO_PlayerMovementMetrics", menuName = "Scriptable Objects/Player/SO_PlayerMovementMetrics")]
 public class SO_PlayerMovementMetrics : ScriptableObject
 {
     [Header("Name Metrics :")]

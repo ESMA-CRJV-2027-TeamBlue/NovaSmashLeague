@@ -15,15 +15,15 @@ public class SystemSound : MonoBehaviour
     [Tooltip("PoolManager handeling Ambient sound layer")]
     public PoolManager poolManagerVoices;
     private AudioSource _musicSource;
-    public static SystemSound Instance;
+    public static SystemSound instance;
 
     private void Awake()
     {
-        if (Instance == null)
+        if (instance == null)
         {
-            Instance = this;
+            instance = this;
         }
-        else if(Instance != this)
+        else if(instance != this)
         {
             Destroy(gameObject);
         }

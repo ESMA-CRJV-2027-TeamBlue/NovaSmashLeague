@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9127182697233915733}
   m_Layer: 0
   m_Name: PlayerParent
-  m_TagString: Player
+  m_TagString: PlayerParent
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -111,6 +111,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 662553959711905012, guid: ab01f271f1f2c334b9bf9fff2e2d87f9, type: 3}
   m_PrefabInstance: {fileID: 72618194202200094}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3235085306065023992 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3306954045518805990, guid: ab01f271f1f2c334b9bf9fff2e2d87f9, type: 3}
+  m_PrefabInstance: {fileID: 72618194202200094}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e7a5e91fd894cc4abf8704ce970b06d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
 --- !u!1001 &1926896314306520940
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -123,6 +134,10 @@ PrefabInstance:
       propertyPath: pivot
       value: 
       objectReference: {fileID: 590007336862424298}
+    - target: {fileID: 1697244792153486453, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: cameraFollow
+      value: 
+      objectReference: {fileID: 3235085306065023992}
     - target: {fileID: 6060319821528240545, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -6,61 +6,42 @@ using UnityEngine.SceneManagement;
 
 public class RoundManager : MonoBehaviour
 {
-
-    private List<GameObject> _players;
+    public static RoundManager instance;
 
     #region Events
     public UnityEvent OnRoundStarted;
     public UnityEvent OnRoundEnded;
     #endregion
 
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else if (instance != this)
+        {
+            Destroy(gameObject);
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
-        OnRoundStarted.Invoke();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void CheckPlayersLeft()
-    {
-        GameObject.FindGameObjectsWithTag("Player", _players);
-        bool teamAAlive = false;
-        bool teamBAlive = false;
-        foreach (GameObject player in _players)
-        {
-            /*
-            if (player.GetComponent<PlayerHealthController>().isDead == false) //correct with last merge of Nicolas
-            {
-                Team playerTeamTag = player.GetComponent<PlayerController>().playerTeam;
-                if (playerTeamTag == Team.TeamA)
-                {
-                    teamAAlive = true;
-
-                }
-                else if (playerTeamTag == Team.TeamB)
-                {
-                    teamBAlive = true;
-                }
-            }
-            */
-        }
-        if (!teamBAlive || !teamBAlive)
-        {
-            // print Lose or win on player's screen
-            StartCoroutine(DelayEndRound());
-        }
+        OnRoundStarted?.Invoke();
     }
 
     private IEnumerator DelayEndRound()
     {
         yield return new WaitForSeconds(5);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // Instantiate Player
+
+    public void EndRound(Team winningTeam)
+    {
+        OnRoundEnded?.Invoke();
     }
 }
 

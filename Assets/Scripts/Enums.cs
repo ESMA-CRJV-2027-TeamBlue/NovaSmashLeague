@@ -13,3 +13,11 @@ public enum SoundGroup
     Music,
     Voices,
 }
+
+public enum Character
+{
+    Lizard,
+    Bubbles,
+    FishTank,
+    DiscoFrog,
+}

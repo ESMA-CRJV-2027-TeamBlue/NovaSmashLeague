@@ -13,11 +13,11 @@ public class DEBUG_BallSound : MonoBehaviour
 
     public void PlayBounceSound()
     {
-        SystemSound.Instance.PlayNewSound(SoundGroup.FXs, bounceSound);
+        SystemSound.instance.PlayNewSound(SoundGroup.FXs, bounceSound);
     }
 
     public void PlayHitSound()
     {
-        SystemSound.Instance.PlayNewSound(SoundGroup.FXs, hitSounds[Random.Range(0, hitSounds.Count)]);
+        SystemSound.instance.PlayNewSound(SoundGroup.FXs, hitSounds[Random.Range(0, hitSounds.Count)]);
     }
 }

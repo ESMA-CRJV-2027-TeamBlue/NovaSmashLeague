@@ -18,19 +18,19 @@ public class DEBUG_Sound : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            SystemSound.Instance.PlayNewSound(SoundGroup.FXs,audioFX[Random.Range(0,audioFX.Count-1)], Random.Range(0.1f,1f), Random.Range(-1f, 1f));
+            SystemSound.instance.PlayNewSound(SoundGroup.FXs,audioFX[Random.Range(0,audioFX.Count-1)], Random.Range(0.1f,1f), Random.Range(-1f, 1f));
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            SystemSound.Instance.PlayNewSound(SoundGroup.Voices,audioVoices[Random.Range(0,audioVoices.Count-1)],Random.Range(0.1f,1f),Random.Range(-1f,1f));
+            SystemSound.instance.PlayNewSound(SoundGroup.Voices,audioVoices[Random.Range(0,audioVoices.Count-1)],Random.Range(0.1f,1f),Random.Range(-1f,1f));
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            SystemSound.Instance.PlayNewSound(SoundGroup.Ambient,audioAmbient[Random.Range(0,audioAmbient.Count-1)]);
+            SystemSound.instance.PlayNewSound(SoundGroup.Ambient,audioAmbient[Random.Range(0,audioAmbient.Count-1)]);
         }
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            SystemSound.Instance.PlayNewSound(SoundGroup.Music,audioMusic);
+            SystemSound.instance.PlayNewSound(SoundGroup.Music,audioMusic);
         }
         if (Input.GetKeyDown(KeyCode.Alpha5))
         {

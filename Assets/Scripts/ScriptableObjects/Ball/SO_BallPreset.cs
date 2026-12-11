@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SO_BallPreset", menuName = "Scriptable Objects/SO_BallPreset")]
+[CreateAssetMenu(fileName = "SO_BallPreset", menuName = "Scriptable Objects/Ball/SO_BallPreset")]
 public class SO_BallPreset : ScriptableObject
 {
     [Tooltip("The base speed of the ball, in unit/second")]

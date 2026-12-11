@@ -47,6 +47,7 @@ public class PlayerController : MonoBehaviour
     public UnityEvent OnHit;
     [Tooltip("Fired when the player dies after a hit")]
     public UnityEvent OnDeath;
+    public static UnityEvent AnyPlayerDied;
 
     private void Awake()
     {
@@ -240,6 +241,7 @@ public class PlayerController : MonoBehaviour
         cameraFollow.shouldAimTarget = false;
         StartCoroutine(DeathCoroutine());
         OnDeath?.Invoke();
+        AnyPlayerDied?.Invoke();
     }
     
     public void Respawn()

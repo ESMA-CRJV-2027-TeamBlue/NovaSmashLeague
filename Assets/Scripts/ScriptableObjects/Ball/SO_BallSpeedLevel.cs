@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SO_BallSpeedLevel", menuName = "Scriptable Objects/SO_BallSpeedLevel")]
+[CreateAssetMenu(fileName = "SO_BallSpeedLevel", menuName = "Scriptable Objects/Ball/SO_BallSpeedLevel")]
 public class SO_BallSpeedLevel : ScriptableObject
 {
     [Tooltip("The speed of the ball during the impact phase")]

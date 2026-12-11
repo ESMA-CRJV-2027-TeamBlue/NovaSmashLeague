@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Character", menuName = "ScriptableObjects/Character", order = 0)]
+[CreateAssetMenu(fileName = "Character", menuName = "Scriptable Objects/Player/Character", order = 0)]
 public class SO_Character : ScriptableObject
 {
     [Tooltip("Nom du personnage.")]
