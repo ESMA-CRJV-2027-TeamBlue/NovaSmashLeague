@@ -7,6 +7,7 @@ TagManager:
   - Debug
   - Ball
   - PlayerParent
+  - RoundManager
   layers:
   - Default
   - TransparentFX

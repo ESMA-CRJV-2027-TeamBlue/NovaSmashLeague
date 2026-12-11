@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class RoundManager : MonoBehaviour
 {
@@ -48,6 +50,17 @@ public class RoundManager : MonoBehaviour
             }
             */
         }
+        if (!teamBAlive || !teamBAlive)
+        {
+            // print Lose or win on player's screen
+            StartCoroutine(DelayEndRound());
+        }
+    }
+
+    private IEnumerator DelayEndRound()
+    {
+        yield return new WaitForSeconds(5);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
 
