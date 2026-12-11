@@ -11,7 +11,6 @@ public class PlayerAnimationsGameplay : MonoBehaviour
     private static readonly int IsInAirIndex = Animator.StringToHash("IsInAir");
     private static readonly int HitIndex = Animator.StringToHash("Hit");
     private static readonly int JumpIndex = Animator.StringToHash("Jump");
-    private static readonly int AttackIndex = Animator.StringToHash("Attack");
     private static readonly int Attack1Index = Animator.StringToHash("Attack1");
     private static readonly int Attack2Index = Animator.StringToHash("Attack2");
     private static readonly int DefenseIndex = Animator.StringToHash("Defense");
@@ -73,35 +72,27 @@ public class PlayerAnimationsGameplay : MonoBehaviour
     }
 
     /// <summary>
-    /// Indicates to the animator to attack
-    /// </summary>
-    public void Attack()
-    {
-        _animator.SetTrigger(AttackIndex);
-    }
-    
-    /// <summary>
     /// Indicates to the animator to play the Attack1
     /// </summary>
-    public void PlayAttack1()
+    public void Attack1()
     {
-        _animator.Play(Attack1Index);
+        _animator.SetTrigger(Attack1Index);
     }
     
     /// <summary>
     /// Indicates to the animator to play the Attack2
     /// </summary>
-    public void PlayAttack2()
+    public void Attack2()
     {
-        _animator.Play(Attack2Index);
+        _animator.SetTrigger(Attack2Index);
     }
     
     /// <summary>
     /// Indicates to the animator to play the Defense
     /// </summary>
-    public void PlayDefense()
+    public void Defense()
     {
-        _animator.Play(DefenseIndex);
+        _animator.SetTrigger(DefenseIndex);
     }
 
     /// <summary>

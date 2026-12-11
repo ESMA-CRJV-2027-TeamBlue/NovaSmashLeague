@@ -998,7 +998,7 @@ PrefabInstance:
       addedObject: {fileID: 562983464007468151}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 33b8cb62f1e81bf439d6d8a3455d1fd6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1219875911545119578}
+      addedObject: {fileID: 3773297654034970688}
   m_SourcePrefab: {fileID: 100100000, guid: 33b8cb62f1e81bf439d6d8a3455d1fd6, type: 3}
 --- !u!4 &8108026752345314267 stripped
 Transform:
@@ -1032,7 +1032,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1219875911545119578
+--- !u!114 &3773297654034970688
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1041,10 +1041,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8921261370487884129}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 872d2937b2390bd439aa45d95b1174cb, type: 3}
+  m_Script: {fileID: 11500000, guid: d79a11e879af9764a9699063a9173928, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LizardVFXEvents
-  stepVFX: {fileID: 2939115192883921693}
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEventBroadcaster
   OnStep:
     m_PersistentCalls:
       m_Calls:
@@ -1060,3 +1059,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnAttack1Startup:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAttack1Active:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAttack1Recovery:
+    m_PersistentCalls:
+      m_Calls: []
