@@ -32,7 +32,7 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: A_Lizard_Defeat_Loop_001_Bake
+      name: A_Lizard_Defeat_Loop_001
       takeName: A_Lizard_Defeat_Loop_001_Bake
       internalID: 1164194802864368792
       firstFrame: 0
