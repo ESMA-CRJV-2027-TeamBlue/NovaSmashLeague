@@ -16,22 +16,17 @@ public class GP_WhiteRoomPanel : MonoBehaviour
     [SerializeField] private TMP_Dropdown _dropdownSelectDevice;
     [Tooltip("Dropdown Selection Character Element.")]
     [SerializeField] private TMP_Dropdown _dropdownSelectCharacter;
+    [Tooltip("Dropdown Selection Team Element.")]
+    [SerializeField] private TMP_Dropdown _dropdownSelectTeam;
     #endregion
 
     #region Gameplay Items
     [Header("Gameplay Items :")]
-    [Tooltip("Prefab Player.")]
-    [SerializeField] private GameObject _playerPrefab;
     [Tooltip("List of playable characters.")]
-    [SerializeField] private List<SO_PlayerMovementMetrics> _characters;
-    private Dictionary<string, SO_PlayerMovementMetrics> _characterNameToSO = new Dictionary<string, SO_PlayerMovementMetrics>();
+    [SerializeField] private List<Character> _characters;
+    [Tooltip("List of playable teams.")]
+    [SerializeField] private List<Team> _teams;
     private Dictionary<string, int> _devicesNameToIndex = new Dictionary<string, int>();
-    #endregion
-
-    #region PlayerData
-    private Team _team;
-    private int _deviceId;
-    private SO_Character _character;
     #endregion
 
     #region Initialisation UI/player
@@ -47,6 +42,7 @@ public class GP_WhiteRoomPanel : MonoBehaviour
     {
         InitDropdownSelectDevicesOptions();
         InitDropdownSelectCharacterOptions();
+        InitDropdownSelectTeamOptions();
     }
 
     /// <summary>
@@ -54,10 +50,7 @@ public class GP_WhiteRoomPanel : MonoBehaviour
     /// </summary>
     public void TransferDataToPlayer()
     {
-        GameObject player = Instantiate(_playerPrefab, new Vector3(1000f, 1000f, 1000f), new Quaternion(0f, 0f, 0f, 0f));
-        player.GetComponent<WR_PlayerInfos>().SetNewPlayerInfos(GetNewDeviceId(), GetNewCharacter());
-        player.tag = _text.text;
-        DontDestroyOnLoad(player);
+        GameManager.instance.playersInfos.Add(new PlayerInfos(GetNewTeam(), GetNewDeviceId(), GetNewCharacter()));
     }
     #endregion
 
@@ -144,31 +137,61 @@ public class GP_WhiteRoomPanel : MonoBehaviour
     private void InitDropdownSelectCharacterOptions()
     {
         List<string> textsOptions = new List<string>();
-        _characterNameToSO.Clear();
-        foreach (SO_PlayerMovementMetrics character in _characters)
+        foreach (Character character in _characters)
         {
-            textsOptions.Add(character.characterName);
-            _characterNameToSO.Add(character.characterName, character);
+            textsOptions.Add(character.ToString());
         }
         _dropdownSelectCharacter.ClearOptions();
         _dropdownSelectCharacter.AddOptions(textsOptions);
     }
 
     /// <summary>
-    /// Get the Scriptable Object of the character selected.
+    /// Get the Character selected.
     /// </summary>
-    /// <returns>Return null or the character selected.</returns>
-    private SO_PlayerMovementMetrics GetNewCharacter()
+    /// <returns>Return Bubbles by default or the character selected.</returns>
+    private Character GetNewCharacter()
     {
-        if (_characterNameToSO.TryGetValue(_dropdownSelectCharacter.captionText.text, out var character))
+        foreach (Character character in _characters)
         {
-            return character;
+            if(character.ToString() == _dropdownSelectTeam.captionText.text)
+            {
+                return character;
+            }
         }
-        else
-        {
-            return null;
-        }
+        return Character.Bubbles;
     }
 
+    #endregion
+
+    #region Team
+    /// <summary>
+    /// Initialise the UI Dropdown of selection teams.
+    /// </summary>
+    private void InitDropdownSelectTeamOptions()
+    {
+        List<string> textsOptions = new List<string>();
+        foreach (Team team in _teams)
+        {
+            textsOptions.Add(team.ToString());
+        }
+        _dropdownSelectTeam.ClearOptions();
+        _dropdownSelectTeam.AddOptions(textsOptions);
+    }
+
+    /// <summary>
+    /// Get the Team selected.
+    /// </summary>
+    /// <returns>Return Neutral by default or the Team selected.</returns>
+    private Team GetNewTeam()
+    {
+        foreach (Team team in _teams)
+        {
+            if (team.ToString() == _dropdownSelectTeam.captionText.text)
+            {
+                return team;
+            }
+        }
+        return Team.Neutral;
+    }
     #endregion
 }

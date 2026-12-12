@@ -845,24 +845,48 @@ PrefabInstance:
       value: P1 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 1870341551599010942, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5657
+      objectReference: {fileID: 0}
+    - target: {fileID: 1870341551599010942, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5657
+      objectReference: {fileID: 0}
+    - target: {fileID: 1870341551599010942, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5657
+      objectReference: {fileID: 0}
+    - target: {fileID: 1870341551599010942, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -350
+      value: -256.9
       objectReference: {fileID: 0}
     - target: {fileID: 1870341551599010942, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 140
+      value: 156.97
       objectReference: {fileID: 0}
     - target: {fileID: 2213427376628158139, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_SizeDelta.x
       value: 170
       objectReference: {fileID: 0}
     - target: {fileID: 2213427376628158139, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5657
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213427376628158139, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5657
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213427376628158139, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5657
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213427376628158139, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -350
+      value: -256.90002
       objectReference: {fileID: 0}
     - target: {fileID: 2213427376628158139, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 80
+      value: 63.029
       objectReference: {fileID: 0}
     - target: {fileID: 3664968232438042295, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchorMax.x
@@ -896,6 +920,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 176
       objectReference: {fileID: 0}
+    - target: {fileID: 5939204303010761748, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+      propertyPath: m_margin.x
+      value: -121.38306
+      objectReference: {fileID: 0}
     - target: {fileID: 6653781698213784271, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -906,7 +934,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6653781698213784271, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6653781698213784271, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchorMax.y
@@ -918,7 +946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6653781698213784271, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6653781698213784271, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1019,11 +1047,9 @@ MonoBehaviour:
   _text: {fileID: 835407794}
   _dropdownSelectDevice: {fileID: 890956818}
   _dropdownSelectCharacter: {fileID: 1537713090}
-  _playerPrefab: {fileID: 8709290684885010707, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
-  _characters:
-  - {fileID: 11400000, guid: e3a26deccf6a2dc428343b700e28bb09, type: 2}
-  - {fileID: 11400000, guid: 364b3c0415445ff478d754075f25cffe, type: 2}
-  - {fileID: 11400000, guid: cf608761704267942bee10238cf1764d, type: 2}
+  _dropdownSelectTeam: {fileID: 1384690500}
+  _characters: 000000000200000003000000i
+  _teams: 0100000002000000i
 --- !u!1 &708801974
 GameObject:
   m_ObjectHideFlags: 0
@@ -1970,6 +1996,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359179760}
   m_CullTransparentMesh: 1
+--- !u!114 &1384690500 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7781065083061123316, guid: 4ffb5d9d03040404693c219b80f17151, type: 3}
+  m_PrefabInstance: {fileID: 537286135}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_Dropdown
 --- !u!1 &1397946892
 GameObject:
   m_ObjectHideFlags: 0
