@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     public CameraFollow cameraFollow;
     [HideInInspector] public PlayerBody playerBody;
     private PlayerInput _playerInput;
-    private HealthComponent _healthComponent;
+    [HideInInspector] public HealthComponent healthComponent;
 
     [Tooltip("The pivot used for movement reference")]
     public Transform pivot;
@@ -54,7 +54,7 @@ public class PlayerController : MonoBehaviour
         // Init internal references 
         playerBody = GetComponent<PlayerBody>();
         _playerInput = GetComponent<PlayerInput>();
-        _healthComponent = GetComponent<HealthComponent>();
+        healthComponent = GetComponent<HealthComponent>();
         _playerMeshRenderer.material = GetTeamMaterial();
         
         if(respawnPosition==Vector3.zero) respawnPosition = transform.position;
@@ -223,8 +223,8 @@ public class PlayerController : MonoBehaviour
     public void GetHitByBall(BallController ballController)
     {
         // TODO use ballController.ballBody.damage
-        _healthComponent.TakeDamage(1);
-        if (_healthComponent.isAlive)
+        healthComponent.TakeDamage(1);
+        if (healthComponent.isAlive)
         {
             OnHit?.Invoke();
         }
@@ -250,7 +250,7 @@ public class PlayerController : MonoBehaviour
         controlState = ControlState.Play;
         playerBody.disablePhysics = false;
         cameraFollow.shouldAimTarget = true;
-        _healthComponent.FullHeal();
+        healthComponent.FullHeal();
     }
 
     /// <summary>

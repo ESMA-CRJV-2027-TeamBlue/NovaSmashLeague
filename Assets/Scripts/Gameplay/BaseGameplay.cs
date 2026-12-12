@@ -132,8 +132,9 @@ public class BaseGameplay : MonoBehaviour
         BallController ballController = ballBody.GetComponent<BallController>();
         BallBody ball = ballBody as BallBody;
 
+        bool playerIsAlive = playerController.healthComponent.isAlive;
         bool shouldHitPlayer = ballController.IsHostileTo(playerController.teamTag);
-        if (shouldHitPlayer)
+        if (shouldHitPlayer && playerIsAlive)
         {
             playerController.GetHitByBall(ballController);
             ball?.SnapAndStop(hit);
@@ -159,8 +160,9 @@ public class BaseGameplay : MonoBehaviour
         BallController ballController = ballBody.GetComponent<BallController>();
         BallBody ball = ballBody as BallBody;
 
+        bool playerIsAlive = playerController.healthComponent.isAlive;
         bool shouldHitPlayer = ballController.IsHostileTo(playerController.teamTag);
-        if (shouldHitPlayer)
+        if (shouldHitPlayer && playerIsAlive)
         {
             playerController.GetHitByBall(ballController);
             ball?.FullStop();
