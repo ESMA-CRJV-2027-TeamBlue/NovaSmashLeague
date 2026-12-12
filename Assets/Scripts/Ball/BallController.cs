@@ -85,7 +85,7 @@ public class BallController : MonoBehaviour
     public void ChangeTeam(Team newTeam)
     {
         teamTag = newTeam;
-        _ballMeshRenderer.material = GetTeamMaterial(); // TMP
+        //_ballMeshRenderer.material = GetTeamMaterial(); // TMP
     }
 
     /// <summary>
