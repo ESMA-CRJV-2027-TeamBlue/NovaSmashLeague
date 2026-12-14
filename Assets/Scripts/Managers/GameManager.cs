@@ -28,11 +28,6 @@ public class GameManager : MonoBehaviour
         PlayerController.AnyPlayerDied.RemoveListener(CheckPlayersLeft);
     }
 
-    public void AddNewPlayer(Character character, Team team, int deviceID)
-    {
-        playersInfos.Add(new PlayerInfos(team, deviceID, character));
-    }
-
     public void ClearListPlayer()
     {
         foreach (GameObject player in players)
