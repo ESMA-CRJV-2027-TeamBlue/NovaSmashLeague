@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: M_AtlasGradient_001
-    second: {fileID: 2100000, guid: 24af8ad3e832aad49a2c319d99b43944, type: 2}
+    second: {fileID: 2100000, guid: 411e93cdbace46047afe9560dc4c66f8, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
