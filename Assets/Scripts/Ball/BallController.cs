@@ -13,15 +13,20 @@ public class BallController : MonoBehaviour
     public Team teamTag = Team.Neutral;
 
     [Tooltip("Materials Team List.")]
-    [SerializeField] private List<Material> _materials;
+    [SerializeField] private Dictionary<Team, List<Color>> _teamColors;
 
     [Tooltip("Meshe's Mesh Renderer.")]
-    [SerializeField] private MeshRenderer _ballMeshRenderer; 
+    [SerializeField] private Material _ballShader; 
     #endregion
     
     private void Awake()
     {
         ballBody = GetComponent<BallBody>();
+    }
+
+    private void Start()
+    {
+        ChangeTeam(teamTag);
     }
     
     private void OnEnable()
@@ -85,7 +90,8 @@ public class BallController : MonoBehaviour
     public void ChangeTeam(Team newTeam)
     {
         teamTag = newTeam;
-        //_ballMeshRenderer.material = GetTeamMaterial(); // TMP
+        _ballShader.SetColor("_Color_1", GetTeamColor(0)); // TMP
+        _ballShader.SetColor("_Color_2", GetTeamColor(1)); // TMP
     }
 
     /// <summary>
@@ -106,11 +112,13 @@ public class BallController : MonoBehaviour
     /// Get the new team material in the list.
     /// </summary>
     /// <returns> New team material to apply.</returns>
-    private Material GetTeamMaterial()
+    private Color GetTeamColor(int index)
     {
-        if (teamTag == Team.TeamA) return _materials[1];
-        else if (teamTag == Team.TeamB) return _materials[2];
-        return _materials[0];
+        if(_teamColors.TryGetValue(teamTag, out List<Color> newColors))
+        {
+            return newColors[index];
+        }
+        return newColors[index];
     }
     #endregion
 }
