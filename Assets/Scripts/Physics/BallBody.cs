@@ -47,8 +47,10 @@ public class BallBody : PhysicsBody
     public UnityEvent<int, int> OnSpeedLevelChanged;
     [Tooltip("Emitted when the ball start its impact phase")]
     public UnityEvent OnImpactStarted;
-    [Tooltip("Emitted when the ball ends its impact phase")]
+    [Tooltip("Emitted when the ball starts to decelerate after the impact phase")]
     public UnityEvent OnImpactEnded;
+    [Tooltip("Emitted when the ball has fully decelerated from the impact phase")]
+    public UnityEvent OnCruise;
     [Tooltip("Emitted when the ball decays its speed level")]
     public UnityEvent OnDecay;
     [Tooltip("Emitted when the ball bounces somewhere. Gives the world position of the bounce")]
@@ -357,18 +359,38 @@ public class BallBody : PhysicsBody
 
     /// <summary>
     /// Behaviour of the impact phase for the ball
-    /// Changes the speed and damage during the impact phase, and after the impact phase
+    /// Changes the speed and damage during three phases: Impact->Deceleration->Cruise
     /// </summary>
     /// <returns>A Coroutine</returns>
     private IEnumerator ImpactCoroutine()
     {
+        // Impact
         speed = ballPreset.baseSpeed * _currentSpeedLevel.impactSpeed;
         damage = ballPreset.baseDamage * _currentSpeedLevel.impactDamage;
         OnImpactStarted?.Invoke();
         yield return new WaitForSeconds(_currentSpeedLevel.impactDuration);
+        
+        // Deceleration
+        OnImpactEnded?.Invoke();
+        float decelerationTime = 0f;
+        while (decelerationTime <= _currentSpeedLevel.decelerationDuration)
+        {
+            yield return new WaitForFixedUpdate();
+            // Pause the behavour if needed
+            if (disablePhysics) continue;
+            // Read the normalized curve to know where we stand between full impact and cruise
+            float lerpFactor = _currentSpeedLevel.decelerationCurve.Evaluate(decelerationTime / _currentSpeedLevel.decelerationDuration);
+            speed = ballPreset.baseSpeed * Mathf.Lerp(_currentSpeedLevel.cruiseSpeed, _currentSpeedLevel.impactSpeed, lerpFactor);
+            damage = ballPreset.baseSpeed * Mathf.Lerp(_currentSpeedLevel.cruiseDamage, _currentSpeedLevel.impactDamage, lerpFactor);
+            // Normalize time left for impact
+            decelerationTime += Time.fixedDeltaTime;
+        }
+        
+        // Cruise
+        OnCruise?.Invoke();
+        // Make sure we end with the exact values
         speed = ballPreset.baseSpeed * _currentSpeedLevel.cruiseSpeed;
         damage = ballPreset.baseDamage * _currentSpeedLevel.cruiseDamage;
-        OnImpactEnded?.Invoke();
     }
     
     /// <summary>
