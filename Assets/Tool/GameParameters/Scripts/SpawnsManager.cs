@@ -7,6 +7,8 @@ public class SpawnsManager : MonoBehaviour
     #region Players Spawn
     [Header("Players Spawn :")]
     private List<GameObject> _players = new List<GameObject>();
+    [Tooltip("Camera prefab")]
+    [SerializeField] private GameObject _camera;
     [Tooltip("List of Spawning points fo Players.")]
     [SerializeField] private List<Transform> _spawnsPlayer;
     private const int _maxNumPlayers = 4;
@@ -26,6 +28,18 @@ public class SpawnsManager : MonoBehaviour
         FindPlayers();
         SpawnPlayers();
         SpawnBall();
+        SpawnCamera();
+    }
+
+    private void SpawnCamera()
+    {
+        GameObject camera = GameObject.Instantiate(_camera, _spawnsPlayer[0].position, _spawnsPlayer[0].rotation);
+        if (TryGetComponent<CameraFollow>(out CameraFollow cameraFollow) && TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<BallBody>(out BallBody ballBody))
+        {
+            cameraFollow._ball = ballBody.gameObject;
+            cameraFollow._player = playerController.gameObject.transform;
+            playerController.pivot = camera.transform;
+        }
     }
 
     #region Players
