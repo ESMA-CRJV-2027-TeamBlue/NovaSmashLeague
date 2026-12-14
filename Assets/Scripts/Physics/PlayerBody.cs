@@ -31,6 +31,7 @@ public class PlayerBody : PhysicsBody
     private RaycastHit _groundHit;
     private float _lastTimeOnGround;
     private int _extraJumpsRemaining;
+    private bool _isFloating;
     
     // Properties used to facilitate physics casts
     private Vector3 _capsulePoint1 => _currentFramePosition - Vector3.up * (_extentY - _extentX);
@@ -50,6 +51,11 @@ public class PlayerBody : PhysicsBody
     public UnityEvent OnJumped;
     [Tooltip("Fired when the body did an extra jump")]
     public UnityEvent OnExtraJumped;
+    [Tooltip("Fired when the player starts to float")]
+    public UnityEvent OnStartedFloating;
+    [Tooltip("Fired when the player stops to float")]
+    public UnityEvent OnStoppedFloating;
+    
 
     protected override void Start()
     {
@@ -103,7 +109,9 @@ public class PlayerBody : PhysicsBody
         #endregion
 
         #region Compute new vertical velocity
-
+        // Trace if we changed floating state
+        bool willFloat = false;
+        
         if (_onGround)
         {
             _extraJumpsRemaining = movementMetrics.extraJumps;
@@ -133,9 +141,10 @@ public class PlayerBody : PhysicsBody
                 OnExtraJumped.Invoke();
             }
             // Floating
-            else if (shouldFloat)
+            else if (shouldFloat && _currentVerticalSpeed < 0)
             {
                 targetVerticalSpeed = movementMetrics.maxFallSpeed * movementMetrics.floatFactor;
+                willFloat = true;
             }
             else if (_currentVerticalSpeed < 0)
             {
@@ -144,6 +153,19 @@ public class PlayerBody : PhysicsBody
             _currentVerticalSpeed = Mathf.Max(targetVerticalSpeed, _currentVerticalSpeed + verticalAcceleration *  deltaTime);
         }
         _currentFrameMovementRemaining += Vector3.up * (_currentVerticalSpeed * deltaTime);
+
+        // Trace if we changed floating state
+        if (!_isFloating && willFloat)
+        {
+            _isFloating = true;
+            OnStartedFloating?.Invoke();
+        }
+        else if (_isFloating && !willFloat)
+        {
+            _isFloating = false;
+            OnStoppedFloating?.Invoke();
+        }
+        
         #endregion
 
         #region Move
