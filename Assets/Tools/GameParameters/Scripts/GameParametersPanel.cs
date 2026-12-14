@@ -59,13 +59,7 @@ public class GameParametersPanel : MonoBehaviour
     /// </summary>
     public void TransferDataToPlayer()
     {
-        if (_toggleIsPlaying.isOn)
-        {
-            GameObject player = Instantiate(_playerPrefab, new Vector3(1000f, 1000f, 1000f), new Quaternion(0f, 0f, 0f, 0f));
-            //player.GetComponent<PlayerInfos>().SetNewPlayerInfos(GetNewTeam(), GetNewDeviceId(), GetNewCharacter());
-            player.tag = _text.text;
-            DontDestroyOnLoad(player);
-        }
+        //GameManager.instance.playersInfos();
     }
     #endregion
 
