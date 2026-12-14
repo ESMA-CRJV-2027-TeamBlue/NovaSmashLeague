@@ -14,6 +14,8 @@ public class AnimationEventBroadcaster : MonoBehaviour
     public UnityEvent OnAttack1Active;
     [Tooltip("Fired when attack 1 recovers")]
     public UnityEvent OnAttack1Recovery;
+    [Tooltip("Fired when block becomes active")]
+    public UnityEvent OnBlockActive;
 
     public void Step()
     {
@@ -33,5 +35,10 @@ public class AnimationEventBroadcaster : MonoBehaviour
     public void Attack1Recovery()
     {
         OnAttack1Recovery?.Invoke();
+    }
+
+    public void BlockActive()
+    {
+        OnBlockActive?.Invoke();
     }
 }

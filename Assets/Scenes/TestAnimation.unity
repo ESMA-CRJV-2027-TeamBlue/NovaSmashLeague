@@ -256,6 +256,11 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!2083052967 &767600634 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 116601597212084598, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+  m_PrefabInstance: {fileID: 1335185328}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1335185328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -264,13 +269,57 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 116601597212084598, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_InitialEventName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 116601597212084598, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_InitialEventNameOverriden
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 562983464007468151, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: fabe8a4b15124344e9d9ca9cf9dd3c5f, type: 2}
+    - target: {fileID: 1175057846560340120, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175057846560340120, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2335674147354517859, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_Name
       value: Lizard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 767600634}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Play
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.VFX.VisualEffect, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773297654034970688, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: OnBlockActive.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 3990767152564265075, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_LocalScale.x
