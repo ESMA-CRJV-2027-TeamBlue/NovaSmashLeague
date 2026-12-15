@@ -318,6 +318,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 800807175692314465, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1066603536383449000, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -389,33 +393,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8569473449286722316, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 635149857}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
 --- !u!4 &635149854 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3990767152564265075, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
   m_PrefabInstance: {fileID: 635149853}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &635149855 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8569473449286722316, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
-  m_PrefabInstance: {fileID: 635149853}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &635149857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 635149855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3810fb86cc311bb449d381f8f993fdb4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationsSelectScreen
 --- !u!1 &809306834
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,6 +464,10 @@ PrefabInstance:
     - target: {fileID: 800807175692314465, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 800807175692314465, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1066603536383449000, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_Enabled
@@ -552,33 +540,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8569473449286722316, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 897801150}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
 --- !u!4 &897801148 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3990767152564265075, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
   m_PrefabInstance: {fileID: 897801147}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &897801149 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8569473449286722316, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
-  m_PrefabInstance: {fileID: 897801147}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &897801150
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 897801149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa2e5f5fa1d8d8142898bf26477660e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimation
 --- !u!1 &1111114253
 GameObject:
   m_ObjectHideFlags: 0
@@ -916,6 +884,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 800807175692314465, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1066603536383449000, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -987,33 +959,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8569473449286722316, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1320731205}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
 --- !u!4 &1320731203 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3990767152564265075, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
   m_PrefabInstance: {fileID: 1320731202}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1320731204 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8569473449286722316, guid: 9d75d7a37bf5f934b883e904a80f4605, type: 3}
-  m_PrefabInstance: {fileID: 1320731202}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1320731205
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1320731204}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b40524d74a9a4d6899ff04e0644d34a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationsPostMatch
 --- !u!1 &1554947391
 GameObject:
   m_ObjectHideFlags: 0
@@ -1180,7 +1132,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1612776186
 Transform:
   m_ObjectHideFlags: 0
@@ -1212,7 +1164,7 @@ MonoBehaviour:
   flipDead: 0
   flipRunning: 0
   flipInAir: 0
-  playerAnimationsGameplay: {fileID: 897801150}
+  playerAnimationsGameplay: {fileID: 0}
 --- !u!114 &1612776188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1226,7 +1178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DEBUG_PlayerAnimationsPostMatch
   flipHasWon: 0
-  playerAnimationsPostMatch: {fileID: 1320731205}
+  playerAnimationsPostMatch: {fileID: 0}
 --- !u!114 &1612776189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1240,7 +1192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DEBUG_PlayerAnimationsSelectScreen
   flipConfirmed: 0
-  playerAnimationsSelectScreen: {fileID: 635149857}
+  playerAnimationsSelectScreen: {fileID: 0}
 --- !u!1 &1829200261
 GameObject:
   m_ObjectHideFlags: 0

@@ -62,15 +62,15 @@ public class DEBUG_PlayerAnimationsGameplay : MonoBehaviour
         }
         else if (Input.GetButtonDown("Debug7"))
         {
-            playerAnimationsGameplay.PlayAttack1();
+            playerAnimationsGameplay.Attack1();
         }
         else if (Input.GetButtonDown("Debug8"))
         {
-            playerAnimationsGameplay.PlayAttack2();
+            playerAnimationsGameplay.Attack2();
         }
         else if (Input.GetButtonDown("Debug9"))
         {
-            playerAnimationsGameplay.PlayDefense();
+            playerAnimationsGameplay.Defense();
         }
     }
 }
