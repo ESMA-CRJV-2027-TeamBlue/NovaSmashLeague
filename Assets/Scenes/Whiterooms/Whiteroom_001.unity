@@ -187,6 +187,14 @@ PrefabInstance:
       propertyPath: cameraToFace
       value: 
       objectReference: {fileID: 1069926308}
+    - target: {fileID: 4380516242648028323, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4380516242648028323, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c78696b1101c0d64584292d658f7c226, type: 2}
     - target: {fileID: 4799078326683361086, guid: ace6438e4adea364f8896fee9180ae5a, type: 3}
       propertyPath: isGamepad
       value: 0
@@ -523,6 +531,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8506965140c371a4d91c30bd3c8a987b, type: 3}
+--- !u!2083052967 &465801924 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+  m_PrefabInstance: {fileID: 1965070377}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &663577403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1224,6 +1237,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!2083052967 &1809254312 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 493267209135648753, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+  m_PrefabInstance: {fileID: 1965070377}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1843477323
 GameObject:
   m_ObjectHideFlags: 0
@@ -1531,6 +1549,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: _trail1VFX
+      value: 
+      objectReference: {fileID: 465801924}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: _smashShader
+      value: 
+      objectReference: {fileID: 2100000, guid: 85bb42d6f4c6cae43ae2bcb72fd888b9, type: 2}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: _trail1Shader
+      value: 
+      objectReference: {fileID: 2100000, guid: 2c27cccf74ef2f44c980ebf4b81a6523, type: 2}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: _trailSmashVFX
+      value: 
+      objectReference: {fileID: 1809254312}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: _listTeamColors.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: '_listTeamColors.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48e9f81e835f1ce4dbf7984e1df994cc, type: 2}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: '_listTeamColors.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4edd17f328cfa9645846ea9bca2bdfa0, type: 2}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: '_listTeamColors.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e0671dd85e11c35438ec3dd0a7ad2944, type: 2}
+    - target: {fileID: 1089848898345574550, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: _teamColors.Array.data[1].value.Array.data[0].g
+      value: 0.7647059
+      objectReference: {fileID: 0}
     - target: {fileID: 1866503842397915429, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_Name
       value: Ball
@@ -1543,6 +1597,34 @@ PrefabInstance:
       propertyPath: cameraToFace
       value: 
       objectReference: {fileID: 1069926308}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Name
+      value: Trail Color Gradient
+      objectReference: {fileID: 0}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Overridden
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.atime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.ctime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.m_NumAlphaKeys
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4324422996220246667, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.m_NumColorKeys
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8112569318770349144, guid: 64c7d36393e738c4e926f255eeadf886, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.06

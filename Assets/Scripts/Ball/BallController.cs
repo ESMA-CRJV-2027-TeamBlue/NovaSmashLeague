@@ -1,23 +1,41 @@
 using System.Collections.Generic;
 using System;
 using UnityEngine;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(BallBody))]
 public class BallController : MonoBehaviour
 {
     [HideInInspector]
-    public BallBody ballBody;
-    
+    [SerializeField] public BallBody ballBody;
+
+    [Tooltip("Colors Team List.")]
+    [SerializeField] private List<SO_TeamColors> _listTeamColors = new List<SO_TeamColors>();
+
     #region Team
     [Tooltip("The current team of the ball")]
     public Team teamTag = Team.Neutral;
 
-    [Tooltip("Materials Team List.")]
-    [SerializeField] private Dictionary<Team, List<Color>> _teamColors;
-
-    [Tooltip("Meshe's Mesh Renderer.")]
-    [SerializeField] private Material _ballShader; 
+    private SO_TeamColors _currentTeamColors;
     #endregion
+    [Tooltip("Ball_002 Material.")]
+    [SerializeField] private Material _ballShader; 
+
+    [Tooltip("Trail Smash Material.")]
+    [SerializeField] private Material _smashShader;
+
+
+    [Tooltip("Trail_001 Material.")]
+    [SerializeField] private Material _trail1Shader;
+
+    [Tooltip("Trail_Smash_001 Visual Effect Asset.")]
+    [SerializeField] private VisualEffect _trailSmashVFX;
+
+    [Tooltip("Trail__001 Visual Effect Asset.")]
+    [SerializeField] private VisualEffect _trail1VFX;
+
+
+
     
     private void Awake()
     {
@@ -89,9 +107,23 @@ public class BallController : MonoBehaviour
     /// <param name="newTeam"></param>
     public void ChangeTeam(Team newTeam)
     {
+
         teamTag = newTeam;
-        _ballShader.SetColor("_Color_1", GetTeamColor(0)); // TMP
-        _ballShader.SetColor("_Color_2", GetTeamColor(1)); // TMP
+        _currentTeamColors = GetTeamColors();
+        _ballShader.SetColor("_Color_1", _currentTeamColors.primaryColor);
+        _ballShader.SetColor("_Color_2", _currentTeamColors.secondaryColor);
+        _smashShader.SetColor("_Color_Top", _currentTeamColors.primaryColor);
+        _trail1Shader.SetColor("_Color", _currentTeamColors.primaryColor);
+
+        var gradient = new Gradient();
+        var gradientColors = new GradientColorKey[2];
+        gradientColors[0] = new GradientColorKey(Color.white, 0.0f);
+        gradientColors[1] = new GradientColorKey(_currentTeamColors.primaryColor, 1.0f);
+        
+        gradient.SetColorKeys(gradientColors);
+
+        _trail1VFX.SetGradient("Trail Color Gradient", gradient);
+        _trailSmashVFX.SetGradient("Trail Color Gradient", gradient);
     }
 
     /// <summary>
@@ -107,18 +139,15 @@ public class BallController : MonoBehaviour
         return teamTag==Team.Hostile || teamTag!= Team.Neutral && teamTag!=otherTeam;
     }
 
-    #region TMP
-    /// <summary>
-    /// Get the new team material in the list.
-    /// </summary>
-    /// <returns> New team material to apply.</returns>
-    private Color GetTeamColor(int index)
+    private SO_TeamColors GetTeamColors()
     {
-        if(_teamColors.TryGetValue(teamTag, out List<Color> newColors))
+        foreach (SO_TeamColors teamColors in _listTeamColors)
         {
-            return newColors[index];
+            if (teamTag == teamColors.teamTag)
+            {
+                return teamColors;
+            }
         }
-        return newColors[index];
+        return _listTeamColors[0];
     }
-    #endregion
 }

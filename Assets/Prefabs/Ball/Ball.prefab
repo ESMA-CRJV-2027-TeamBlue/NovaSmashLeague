@@ -265,21 +265,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallController
   ballBody: {fileID: 0}
+  _listTeamColors:
+  - {fileID: 11400000, guid: 48e9f81e835f1ce4dbf7984e1df994cc, type: 2}
+  - {fileID: 11400000, guid: 4edd17f328cfa9645846ea9bca2bdfa0, type: 2}
+  - {fileID: 11400000, guid: e0671dd85e11c35438ec3dd0a7ad2944, type: 2}
   teamTag: 0
-  _teamColors:
-  - key: 0
-    value:
-    - {r: 0.5377358, g: 0.5377358, b: 0.5377358, a: 0}
-    - {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 0}
-  - key: 1
-    value:
-    - {r: 1, g: 0.9345745, b: 0, a: 0}
-    - {r: 0.8396226, g: 0.6087013, b: 0, a: 0}
-  - key: 2
-    value:
-    - {r: 0, g: 0.7398894, b: 1, a: 0}
-    - {r: 0, g: 0.38687873, b: 0.7924528, a: 0}
   _ballShader: {fileID: 2100000, guid: be71bd9f72b582c4d898c4515ce4b802, type: 2}
+  _smashShader: {fileID: 2100000, guid: 85bb42d6f4c6cae43ae2bcb72fd888b9, type: 2}
+  _trail1Shader: {fileID: 2100000, guid: 2c27cccf74ef2f44c980ebf4b81a6523, type: 2}
+  _trailSmashVFX: {fileID: 493267209135648753}
+  _trail1VFX: {fileID: 4324422996220246667}
 --- !u!114 &350104461379201305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,6 +346,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8112569318770349144}
     m_Modifications:
+    - target: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Name
+      value: Trail Color Gradient
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.atime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.ctime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.m_NumAlphaKeys
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+      propertyPath: m_PropertySheet.m_Gradient.m_Array.Array.data[0].m_Value.m_NumColorKeys
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2110750709803488638, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
       propertyPath: m_Name
       value: PFB_Ball_Trail_002
@@ -448,6 +467,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7683740915174940999}
   m_SourcePrefab: {fileID: 100100000, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+--- !u!2083052967 &493267209135648753 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 3444710802086574686, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+  m_PrefabInstance: {fileID: 2960692139693102511}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1708494808121581006 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4513652639637784673, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
@@ -456,6 +480,11 @@ GameObject:
 --- !u!4 &2136111069591681618 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3797238601544658941, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
+  m_PrefabInstance: {fileID: 2960692139693102511}
+  m_PrefabAsset: {fileID: 0}
+--- !u!2083052967 &4324422996220246667 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 1519140365868609316, guid: 9f34147b3e1f9af47bb79f5ba570115e, type: 3}
   m_PrefabInstance: {fileID: 2960692139693102511}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5313474061122851574 stripped

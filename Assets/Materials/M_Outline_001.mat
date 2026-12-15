@@ -108,8 +108,8 @@ Material:
     - _LineWidthMax: 0.0725
     - _LineWidthMin: 0.0136
     - _Metallic: 0
-    - _NoiseIntensity: 0.77
-    - _NoiseScale: 5
+    - _NoiseIntensity: 2.67
+    - _NoiseScale: 8.9
     - _NoiseSpeed: 0.71
     - _OcclusionStrength: 1
     - _OutlineWidth: 0.005
